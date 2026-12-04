@@ -18,12 +18,19 @@ import org.springframework.stereotype.Component;
 import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
 @Component
 @RequiredArgsConstructor
 @Slf4j
 public class MqttGateway implements MqttCallbackExtended {
+
+    static final long INITIAL_RETRY_DELAY_SECONDS = 5;
+    static final long MAX_RETRY_DELAY_SECONDS = 60;
 
     private final MqttProperties properties;
     private final ApplicationEventPublisher events;
@@ -34,7 +41,15 @@ public class MqttGateway implements MqttCallbackExtended {
         return t;
     });
 
+    private final ScheduledExecutorService connector = Executors.newSingleThreadScheduledExecutor(r -> {
+        Thread t = new Thread(r, "mqtt-connect");
+        t.setDaemon(true);
+        return t;
+    });
+
     private volatile MqttClient client;
+    private volatile MqttConnectOptions options;
+    private volatile ScheduledFuture<?> pendingRetry;
 
     @EventListener(ApplicationReadyEvent.class)
     public void connect() {
@@ -46,22 +61,46 @@ public class MqttGateway implements MqttCallbackExtended {
             String clientId = properties.getClientId() + "-" + UUID.randomUUID().toString().substring(0, 8);
             client = new MqttClient(properties.brokerUrl(), clientId, new MemoryPersistence());
             client.setCallback(this);
-            MqttConnectOptions options = new MqttConnectOptions();
-            options.setAutomaticReconnect(true);
-            options.setCleanSession(true);
-            options.setConnectionTimeout(10);
-            options.setKeepAliveInterval(30);
-            if (properties.getUsername() != null && !properties.getUsername().isBlank()) {
-                options.setUserName(properties.getUsername());
-            }
-            if (properties.getPassword() != null && !properties.getPassword().isBlank()) {
-                options.setPassword(properties.getPassword().toCharArray());
-            }
-            client.connect(options);
+        } catch (MqttException e) {
+            log.error("Could not create MQTT client for {}: {}", properties.brokerUrl(), e.getMessage());
+            return;
+        }
+        MqttConnectOptions connectOptions = new MqttConnectOptions();
+        connectOptions.setAutomaticReconnect(true);
+        connectOptions.setCleanSession(true);
+        connectOptions.setConnectionTimeout(10);
+        connectOptions.setKeepAliveInterval(30);
+        if (properties.getUsername() != null && !properties.getUsername().isBlank()) {
+            connectOptions.setUserName(properties.getUsername());
+        }
+        if (properties.getPassword() != null && !properties.getPassword().isBlank()) {
+            connectOptions.setPassword(properties.getPassword().toCharArray());
+        }
+        options = connectOptions;
+        tryConnect(INITIAL_RETRY_DELAY_SECONDS);
+    }
+
+    void tryConnect(long delaySeconds) {
+        MqttClient current = client;
+        if (current == null || connector.isShutdown()) {
+            return;
+        }
+        try {
+            current.connect(options);
             log.info("Connected to MQTT broker {}", properties.brokerUrl());
         } catch (MqttException e) {
-            log.error("Could not connect to MQTT broker {}: {}", properties.brokerUrl(), e.getMessage());
+            log.error("Could not connect to MQTT broker {}: {}, retrying in {}s",
+                    properties.brokerUrl(), e.getMessage(), delaySeconds);
+            try {
+                pendingRetry = connector.schedule(() -> tryConnect(nextRetryDelay(delaySeconds)), delaySeconds, TimeUnit.SECONDS);
+            } catch (RejectedExecutionException rejected) {
+                log.debug("MQTT connect retry not scheduled, gateway is shutting down");
+            }
         }
+    }
+
+    static long nextRetryDelay(long currentDelaySeconds) {
+        return Math.min(currentDelaySeconds * 2, MAX_RETRY_DELAY_SECONDS);
     }
 
     @Override
@@ -112,6 +151,11 @@ public class MqttGateway implements MqttCallbackExtended {
         }
     }
 
+    boolean hasPendingConnectRetry() {
+        ScheduledFuture<?> retry = pendingRetry;
+        return retry != null && !retry.isDone();
+    }
+
     public boolean isConnected() {
         MqttClient current = client;
         return current != null && current.isConnected();
@@ -119,6 +163,11 @@ public class MqttGateway implements MqttCallbackExtended {
 
     @PreDestroy
     public void shutdown() {
+        ScheduledFuture<?> retry = pendingRetry;
+        if (retry != null) {
+            retry.cancel(false);
+        }
+        connector.shutdownNow();
         worker.shutdown();
         MqttClient current = client;
         if (current == null) {
