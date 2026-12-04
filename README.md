@@ -36,6 +36,10 @@ AetherOps Industrial extends AetherOps with predictive maintenance for small fac
 
 **Revenue model.** Monthly subscription per connected machine, on top of the existing AetherOps plans for incident management and AI analysis.
 
+### Use cases
+
+![Use case diagram](docs/iot/images/use-cases.png)
+
 ### User stories
 
 - As a **plant manager**, I want to register each machine with its own temperature, vibration and RPM limits so that alerts match how that machine is actually meant to run.
