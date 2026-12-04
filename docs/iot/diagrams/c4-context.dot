@@ -1,0 +1,21 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.9, ranksep=1.0, pad=0.4, bgcolor=white, labelloc=t, fontsize=20];
+  node [fontname="Helvetica"];
+  edge [fontname="Helvetica", arrowsize=0.8];
+  label=<<b>System Context: AetherOps Industrial</b>>;
+  mgr [label=<<b><font point-size="15">Plant manager</font></b><br/><font point-size="10">[Person]</font><br/><br/><font point-size="11">Registers machines,<br/>sets safe limits, reviews history</font>>, shape=box, style="rounded,filled", fillcolor="#08427B", fontcolor="white", color="#08427B", margin="0.25,0.15", width=2.6];
+  eng [label=<<b><font point-size="15">Maintenance engineer</font></b><br/><font point-size="10">[Person]</font><br/><br/><font point-size="11">Gets paged, investigates<br/>and resolves incidents</font>>, shape=box, style="rounded,filled", fillcolor="#08427B", fontcolor="white", color="#08427B", margin="0.25,0.15", width=2.6];
+  mach [label=<<b><font point-size="15">Factory machine</font></b><br/><font point-size="10">[External System]</font><br/><br/><font point-size="11">Press / pump / motor with temperature,<br/>vibration and RPM sensors</font>>, shape=box, style="rounded,filled", fillcolor="#999999", fontcolor="white", color="#999999", margin="0.25,0.15", width=2.6];
+  sys [label=<<b><font point-size="15">AetherOps Industrial</font></b><br/><font point-size="10">[Software System]</font><br/><br/><font point-size="11">Collects telemetry, detects unsafe conditions,<br/>opens incidents, sends protective commands</font>>, shape=box, style="rounded,filled", fillcolor="#1168BD", fontcolor="white", color="#1168BD", margin="0.25,0.15", width=2.6];
+  tw [label=<<b><font point-size="15">Twilio / push</font></b><br/><font point-size="10">[External System]</font><br/><br/><font point-size="11">SMS and push paging</font>>, shape=box, style="rounded,filled", fillcolor="#999999", fontcolor="white", color="#999999", margin="0.25,0.15", width=2.6];
+  sl [label=<<b><font point-size="15">Slack</font></b><br/><font point-size="10">[External System]</font><br/><br/><font point-size="11">Incident notifications</font>>, shape=box, style="rounded,filled", fillcolor="#999999", fontcolor="white", color="#999999", margin="0.25,0.15", width=2.6];
+  ai [label=<<b><font point-size="15">Anthropic API</font></b><br/><font point-size="10">[External System]</font><br/><br/><font point-size="11">AI root cause analysis</font>>, shape=box, style="rounded,filled", fillcolor="#999999", fontcolor="white", color="#999999", margin="0.25,0.15", width=2.6];
+  {rank=same; mgr; mach; eng;}
+  {rank=same; tw; sl; ai;}
+  mach -> sys [label=<<font point-size="10">Publishes telemetry,<br/>receives commands<br/><i>[MQTT]</i></font>>, color="#555555", fontcolor="#333333"];
+  mgr -> sys [label=<<font point-size="10">Manages devices<br/>and thresholds<br/><i>[HTTPS / REST]</i></font>>, color="#555555", fontcolor="#333333"];
+  eng -> sys [label=<<font point-size="10">Views and resolves<br/>incidents<br/><i>[HTTPS]</i></font>>, color="#555555", fontcolor="#333333"];
+  sys -> tw [label=<<font point-size="10">Pages on-call engineer</font>>, color="#555555", fontcolor="#333333"];
+  sys -> sl [label=<<font point-size="10">Posts alerts</font>>, color="#555555", fontcolor="#333333"];
+  sys -> ai [label=<<font point-size="10">Requests analysis<br/><i>[HTTPS]</i></font>>, color="#555555", fontcolor="#333333"];
+}

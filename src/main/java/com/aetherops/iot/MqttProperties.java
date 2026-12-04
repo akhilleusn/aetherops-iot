@@ -13,7 +13,7 @@ public class MqttProperties {
     private String username;
     private String password;
     private String clientId = "aetherops-backend";
-    private String telemetryTopic = "factory/+/telemetry";
+    private String telemetryTopic = "$share/aetherops/factory/+/telemetry";
     private String commandTopicPattern = "factory/%s/commands";
 
     public String brokerUrl() {
