@@ -123,6 +123,20 @@ app:
     tenant-id: ${APP_PUBLIC_DEMO_TENANT_ID:}
     requests-per-window: ${APP_PUBLIC_DEMO_REQUESTS_PER_WINDOW:60}
     window-seconds: ${APP_PUBLIC_DEMO_WINDOW_SECONDS:60}
+  # MQTT broker (EMQX) for IoT device telemetry. The broker uses EMQX's built-in username/
+  # password authenticator, so anonymous connections are refused. The password has no default
+  # here: set APP_MQTT_PASSWORD via env var / secret only, never in a committed file.
+  mqtt:
+    enabled: ${APP_MQTT_ENABLED:false}
+    host: ${APP_MQTT_HOST:localhost}
+    port: ${APP_MQTT_PORT:1883}
+    username: ${APP_MQTT_USERNAME:aetherops-device}
+    password: ${APP_MQTT_PASSWORD:}
+  iot:
+    archive:
+      enabled: ${APP_IOT_ARCHIVE_ENABLED:false}
+      bucket: ${APP_IOT_ARCHIVE_BUCKET:}
+      flush-interval-ms: ${APP_IOT_ARCHIVE_FLUSH_INTERVAL_MS:60000}
   dashboard-base-url: ${DASHBOARD_BASE_URL:http://localhost:8080}
   base-url: ${APP_BASE_URL:http://localhost:8080}
   sso:
