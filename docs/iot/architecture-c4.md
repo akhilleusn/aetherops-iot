@@ -2,52 +2,13 @@
 
 ## Level 1: System context
 
-```mermaid
-C4Context
-    title System context: AetherOps Industrial
-
-    Person(engineer, "On-call maintenance engineer", "Gets paged, investigates and resolves machine incidents")
-    Person(manager, "Plant manager", "Registers machines, sets safe limits, reviews history")
-    System_Ext(machine, "Factory machine", "Press, pump or motor with temperature, vibration and RPM sensors")
-
-    System(aetherops, "AetherOps Industrial", "Collects machine telemetry, detects unsafe conditions, opens incidents and sends protective commands")
-
-    System_Ext(twilio, "Twilio / push", "SMS and push paging")
-    System_Ext(slack, "Slack", "Incident notifications")
-    System_Ext(anthropic, "Anthropic API", "AI root cause analysis")
-
-    Rel(machine, aetherops, "Publishes telemetry, receives commands", "MQTT")
-    Rel(manager, aetherops, "Manages devices and thresholds", "HTTPS / REST")
-    Rel(engineer, aetherops, "Views and resolves incidents", "HTTPS / dashboard")
-    Rel(aetherops, twilio, "Pages on-call engineer")
-    Rel(aetherops, slack, "Posts incident alerts")
-    Rel(aetherops, anthropic, "Requests root cause analysis")
-```
+![System context diagram](images/c4-context.png)
 
 ## Level 2: Containers
 
-```mermaid
-C4Container
-    title Containers: AetherOps Industrial on Google Cloud
+![Container diagram](images/c4-container.png)
 
-    System_Ext(machine, "Factory machine / device simulator", "Java, Eclipse Paho")
-    Person(user, "Engineer / plant manager")
-
-    System_Boundary(gcp, "Google Cloud (europe-central2)") {
-        Container(broker, "EMQX MQTT broker", "EMQX 6 in Docker on Compute Engine e2-small", "Authenticates devices, routes factory/{id}/telemetry and factory/{id}/commands")
-        Container(api, "AetherOps backend", "Java 17, Spring Boot 3, Cloud Run", "MQTT subscriber, threshold evaluation, incident pipeline, REST API")
-        ContainerDb(db, "PostgreSQL", "Cloud SQL", "Devices, telemetry, commands, incidents, with row-level security per tenant")
-        ContainerDb(redis, "Redis", "Memorystore", "Rate limiting and login lockout")
-        ContainerDb(gcs, "Telemetry archive", "Cloud Storage", "Raw telemetry as batched JSON Lines files")
-    }
-
-    Rel(machine, broker, "Publishes telemetry, subscribes to commands", "MQTT 1883")
-    Rel(api, broker, "Subscribes to telemetry, publishes commands", "MQTT 1883")
-    Rel(user, api, "Uses dashboard and REST API", "HTTPS")
-    Rel(api, db, "Reads and writes", "JDBC")
-    Rel(api, redis, "Uses", "RESP")
-    Rel(api, gcs, "Uploads batched telemetry every minute", "HTTPS")
-```
+Diagram sources (Graphviz): `docs/iot/diagrams/`. Rebuild with `dot -Tpng -Gdpi=150 c4-container.dot -o ../images/c4-container.png`.
 
 ## Data flow for one overheating event
 

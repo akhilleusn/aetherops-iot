@@ -1,0 +1,25 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.9, ranksep=1.0, pad=0.4, bgcolor=white, labelloc=t, fontsize=20];
+  node [fontname="Helvetica"];
+  edge [fontname="Helvetica", arrowsize=0.8];
+  label=<<b>Container Diagram: AetherOps Industrial</b>>;
+  mach [label=<<b><font point-size="15">Device simulator</font></b><br/><font point-size="10">[External System]</font><br/><br/><font point-size="11">Java, Eclipse Paho<br/>(stands in for the factory machine)</font>>, shape=box, style="rounded,filled", fillcolor="#999999", fontcolor="white", color="#999999", margin="0.25,0.15", width=2.6];
+  user [label=<<b><font point-size="15">Engineer / plant manager</font></b><br/><font point-size="10">[Person]</font><br/><br/><font point-size="11">Uses dashboard, REST API, Postman</font>>, shape=box, style="rounded,filled", fillcolor="#08427B", fontcolor="white", color="#08427B", margin="0.25,0.15", width=2.6];
+  subgraph cluster_gcp {
+    label=<<b>Google Cloud (europe-central2)</b>>; style=dashed; color="#444444"; fontsize=14; margin=24;
+  broker [label=<<b><font point-size="15">EMQX MQTT broker</font></b><br/><font point-size="10">[Container: EMQX 6, Docker on Compute Engine]</font><br/><br/><font point-size="11">Authenticates devices, routes<br/>factory/{id}/telemetry and /commands</font>>, shape=box, style="rounded,filled", fillcolor="#438DD5", fontcolor="white", color="#438DD5", margin="0.25,0.15", width=2.6];
+  api [label=<<b><font point-size="15">AetherOps backend</font></b><br/><font point-size="10">[Container: Java 17, Spring Boot 3, Cloud Run]</font><br/><br/><font point-size="11">MQTT subscriber, threshold rules,<br/>incident pipeline, REST API</font>>, shape=box, style="rounded,filled", fillcolor="#438DD5", fontcolor="white", color="#438DD5", margin="0.25,0.15", width=2.6];
+  db [label=<<b><font point-size="15">PostgreSQL</font></b><br/><font point-size="10">[Container: Cloud SQL]</font><br/><br/><font point-size="11">Devices, telemetry, commands, incidents<br/>(row-level security per tenant)</font>>, shape=cylinder, style="rounded,filled", fillcolor="#438DD5", fontcolor="white", color="#438DD5", margin="0.25,0.15", width=2.6];
+  redis [label=<<b><font point-size="15">Redis</font></b><br/><font point-size="10">[Container: Memorystore]</font><br/><br/><font point-size="11">Rate limiting, login lockout</font>>, shape=cylinder, style="rounded,filled", fillcolor="#438DD5", fontcolor="white", color="#438DD5", margin="0.25,0.15", width=2.6];
+  gcs [label=<<b><font point-size="15">Telemetry archive</font></b><br/><font point-size="10">[Container: Cloud Storage]</font><br/><br/><font point-size="11">Raw telemetry, batched JSON Lines</font>>, shape=cylinder, style="rounded,filled", fillcolor="#438DD5", fontcolor="white", color="#438DD5", margin="0.25,0.15", width=2.6];
+    {rank=same; broker; api;}
+    {rank=same; db; redis; gcs;}
+  }
+  {rank=same; mach; user;}
+  mach -> broker [label=<<font point-size="10">Publishes telemetry,<br/>subscribes to commands<br/><i>[MQTT 1883]</i></font>>, color="#555555", fontcolor="#333333"];
+  user -> api [label=<<font point-size="10">Uses dashboard<br/>and REST API<br/><i>[HTTPS / JSON]</i></font>>, color="#555555", fontcolor="#333333"];
+  api -> broker [label=<<font point-size="10">Subscribes to telemetry,<br/>publishes commands<br/><i>[MQTT 1883]</i></font>>, color="#555555", fontcolor="#333333"];
+  api -> db [label=<<font point-size="10">Reads / writes<br/><i>[JDBC]</i></font>>, color="#555555", fontcolor="#333333"];
+  api -> redis [label=<<font point-size="10">Uses<br/><i>[RESP]</i></font>>, color="#555555", fontcolor="#333333"];
+  api -> gcs [label=<<font point-size="10">Uploads batches<br/>every minute<br/><i>[HTTPS]</i></font>>, color="#555555", fontcolor="#333333"];
+}
