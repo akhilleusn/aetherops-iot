@@ -22,6 +22,126 @@
 
 ---
 
+## AetherOps Industrial: IoT & Cloud Computing course project
+
+AetherOps Industrial extends AetherOps with predictive maintenance for small factories. Machines stream sensor data over MQTT. When a machine leaves its safe operating range, AetherOps opens an incident, pages the on-call engineer, runs AI root cause analysis and sends a protective command back to the machine.
+
+### Business outline
+
+**Problem.** Small and mid-sized factories run presses, pumps and motors without a monitoring team. A bearing that overheats usually gets noticed only after the machine breaks. Unplanned downtime, repairs and missed orders cost far more than the part that failed.
+
+**Solution.** A small sensor device on each machine reports temperature, vibration and RPM every few seconds. AetherOps Industrial compares every reading with limits the plant manager sets per machine. If a limit is crossed, the machine is slowed down or stopped automatically, and the right engineer is paged with the evidence already collected.
+
+**Customers.** Factories with 5 to 500 machines that cannot justify a full SCADA/MES rollout but need alerts, an audit trail and remote control today.
+
+**Revenue model.** Monthly subscription per connected machine, on top of the existing AetherOps plans for incident management and AI analysis.
+
+### User stories
+
+- As a **plant manager**, I want to register each machine with its own temperature, vibration and RPM limits so that alerts match how that machine is actually meant to run.
+- As an **on-call maintenance engineer**, I want to be paged as soon as a machine overheats so that I can react before it breaks.
+- As an **on-call maintenance engineer**, I want an overheating machine to slow down or stop automatically so that damage is limited even before I arrive.
+- As a **plant manager**, I want to send a command to a machine remotely so that I can stop or resume it without walking to the production hall.
+- As a **reliability engineer**, I want the full telemetry history stored in the cloud so that I can analyse trends and plan maintenance before failures happen.
+- As a **plant manager**, I want each incident to resolve automatically when readings return to normal so that the incident list shows only real, open problems.
+- As a **developer**, I want a documented REST API and a Postman collection so that I can integrate machines and dashboards quickly.
+
+### Architecture
+
+Full C4 diagrams (context and container level) and the data flow for an overheating event are in [docs/iot/architecture-c4.md](docs/iot/architecture-c4.md). The cost estimate is in [docs/iot/cost-estimate.md](docs/iot/cost-estimate.md).
+
+| Part | Technology | Where |
+|---|---|---|
+| IoT device | Java device simulator (Eclipse Paho) | `device-simulator/` |
+| MQTT broker | EMQX 6 in Docker, username/password auth | Compute Engine VM `emqx-broker` |
+| Backend + REST API | Spring Boot 3, Java 17 | `src/main/java/com/aetherops/iot/` |
+| Hot storage | PostgreSQL (tables `iot_devices`, `iot_telemetry`, `iot_device_commands`) | Cloud SQL |
+| Cold storage | Batched JSON Lines files | Cloud Storage bucket |
+| API tests | Postman collection | `postman/` |
+
+MQTT topics:
+
+| Topic | Direction | Payload |
+|---|---|---|
+| `factory/{deviceKey}/telemetry` | device → cloud | `{"deviceId","temperature","vibration","rpm","timestamp"}` |
+| `factory/{deviceKey}/commands` | cloud → device | `{"commandId","command","reason","issuedAt"}`, command is `REDUCE_SPEED`, `SHUTDOWN` or `RESUME` |
+
+Rules: a reading above a limit opens a HIGH incident and sends `REDUCE_SPEED`. A reading at 120% of a limit or more makes it CRITICAL and sends `SHUTDOWN`. Commands are sent at most once every 30 seconds per machine. When every reading is back within limits, the incident resolves and the machine gets `RESUME`.
+
+### Installation
+
+Prerequisites: Java 17, Maven 3.9+, Docker, an MQTT broker (EMQX), and a Google Cloud project if you want the Cloud Storage archive.
+
+**1. MQTT broker (EMQX on Google Cloud)**
+
+```bash
+gcloud compute instances create emqx-broker --zone=europe-central2-a --machine-type=e2-small --image-family=debian-12 --image-project=debian-cloud --tags=mqtt
+gcloud compute firewall-rules create allow-mqtt --allow=tcp:1883,tcp:18083 --target-tags=mqtt
+gcloud compute ssh emqx-broker --zone=europe-central2-a --command="sudo apt-get update && sudo apt-get install -y docker.io && sudo docker run -d --name emqx --restart unless-stopped -p 1883:1883 -p 18083:18083 -v emqx-data:/opt/emqx/data emqx/emqx:latest"
+```
+
+Then open `http://<broker-ip>:18083`, change the default dashboard password, and under **Access Control → Authentication** add the built-in database authenticator with a user for the devices and the backend.
+
+**2. Cloud Storage bucket (optional)**
+
+```bash
+gcloud storage buckets create gs://<your-bucket> --location=europe-central2
+```
+
+**3. Environment variables**
+
+Copy `.env.example` to `.env` and set:
+
+```
+APP_MQTT_ENABLED=true
+APP_MQTT_HOST=<broker-ip>
+APP_MQTT_PORT=1883
+APP_MQTT_USERNAME=<mqtt-user>
+APP_MQTT_PASSWORD=<mqtt-password>
+APP_IOT_ARCHIVE_ENABLED=true
+APP_IOT_ARCHIVE_BUCKET=<your-bucket>
+```
+
+For the archive, the backend uses Google Application Default Credentials: on Cloud Run that is the service account, locally run `gcloud auth application-default login`.
+
+### Running the whole project
+
+```bash
+docker-compose up -d
+mvn spring-boot:run
+```
+
+In Postman, import `postman/aetherops-industrial.postman_collection.json`, set `email` and `password`, and run **Login** then **Register device** (registers `press-01`).
+
+Start the device simulator in a second terminal:
+
+```bash
+cd device-simulator
+mvn -q package
+APP_MQTT_HOST=<broker-ip> APP_MQTT_USERNAME=<mqtt-user> APP_MQTT_PASSWORD=<mqtt-password> java -jar target/device-simulator.jar
+```
+
+What you will see:
+
+1. About 30 seconds of normal readings (70 °C, 1500 RPM).
+2. An injected bearing fault makes the temperature climb. Above 90 °C the backend opens a HIGH incident and the simulator prints `Command received: REDUCE_SPEED`.
+3. The temperature keeps rising more slowly. At 108 °C the incident becomes CRITICAL and the simulator receives `SHUTDOWN`.
+4. The machine cools down. Once it is back within limits, the incident resolves and the simulator receives `RESUME`.
+
+Use **Telemetry history**, **Command history** and **Incidents opened by machines** in Postman to show each step. Simulator settings: `SIM_DEVICE_ID` (default `press-01`), `SIM_INTERVAL_SECONDS` (default 2), `SIM_FAULT_AFTER_SECONDS` (default 30, `-1` disables the fault), `SIM_FAULT_REPEAT` (default true).
+
+### Deploying the backend to Cloud Run
+
+The MQTT subscription runs inside the backend process, so Cloud Run must keep one instance running with CPU always allocated:
+
+```bash
+gcloud run services update aetherops --region=europe-central2 --min-instances=1 --no-cpu-throttling --update-env-vars=APP_MQTT_ENABLED=true,APP_MQTT_HOST=<broker-ip>,APP_MQTT_USERNAME=<mqtt-user>,APP_IOT_ARCHIVE_ENABLED=true,APP_IOT_ARCHIVE_BUCKET=<your-bucket>
+```
+
+Store `APP_MQTT_PASSWORD` in Secret Manager and attach it with `--update-secrets`.
+
+---
+
 ## Live Demo
 
 **[https://aetheropsai.com/landing.html](https://aetheropsai.com/landing.html)**

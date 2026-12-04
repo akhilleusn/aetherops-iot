@@ -166,6 +166,28 @@ spec:
                   name: aetherops-config
                   key: redis-port
 
+            # --- MQTT (EMQX) ---
+            - name: APP_MQTT_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: aetherops-config
+                  key: mqtt-host
+            - name: APP_MQTT_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: aetherops-config
+                  key: mqtt-port
+            - name: APP_MQTT_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: aetherops-config
+                  key: mqtt-username
+            - name: APP_MQTT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: aetherops-secrets
+                  key: mqtt-password
+
             # --- Observability ---
             - name: ZIPKIN_ENDPOINT
               valueFrom:

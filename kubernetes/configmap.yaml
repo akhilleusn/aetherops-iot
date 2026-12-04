@@ -43,6 +43,14 @@ data:
   # Maps to spring.kafka.bootstrap-servers via SPRING_KAFKA_BOOTSTRAPSERVERS.
   kafka-bootstrap-servers: "kafka-service:9092"
 
+  # ── MQTT (EMQX) ────────────────────────────────────────────────────────────
+  # Broker address and the client username. The password lives in
+  # aetherops-secrets (mqtt-password), not here.
+  # Maps to app.mqtt.* via APP_MQTT_HOST / APP_MQTT_PORT / APP_MQTT_USERNAME.
+  mqtt-host: "REPLACE_WITH_MQTT_BROKER_HOST"
+  mqtt-port: "1883"
+  mqtt-username: "aetherops-device"
+
   # ── Distributed tracing ────────────────────────────────────────────────────
   # Zipkin-compatible collector endpoint consumed by Micrometer Tracing /
   # Spring Cloud Sleuth.  Setting this to an empty string disables trace
