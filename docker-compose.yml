@@ -1,4 +1,12 @@
 services:
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   postgres:
     image: postgres:17-alpine
     environment:
@@ -21,9 +29,9 @@ services:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
-      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092,PLAINTEXT_HOST://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
       KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
@@ -60,11 +68,23 @@ services:
       APP_SLACK_OAUTH_STATE_SECRET: ${APP_SLACK_OAUTH_STATE_SECRET:?Set APP_SLACK_OAUTH_STATE_SECRET in .env — see .env.example}
       APP_CALENDAR_OAUTH_STATE_SECRET: ${APP_CALENDAR_OAUTH_STATE_SECRET:?Set APP_CALENDAR_OAUTH_STATE_SECRET in .env — see .env.example}
       DEMO_MODE:         ${DEMO_MODE:-false}
-      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      APP_MQTT_ENABLED:  ${APP_MQTT_ENABLED:-false}
+      APP_MQTT_HOST:     ${APP_MQTT_HOST:-localhost}
+      APP_MQTT_PORT:     ${APP_MQTT_PORT:-1883}
+      APP_MQTT_USERNAME: ${APP_MQTT_USERNAME:-}
+      APP_MQTT_PASSWORD: ${APP_MQTT_PASSWORD:-}
+      APP_IOT_ARCHIVE_ENABLED: ${APP_IOT_ARCHIVE_ENABLED:-false}
+      APP_IOT_ARCHIVE_BUCKET:  ${APP_IOT_ARCHIVE_BUCKET:-}
     depends_on:
       postgres:
         condition: service_healthy
       kafka:
+        condition: service_healthy
+      redis:
         condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "wget -qO /dev/null http://localhost:8080/actuator/health || exit 1"]
