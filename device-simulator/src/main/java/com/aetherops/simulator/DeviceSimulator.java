@@ -96,9 +96,13 @@ public class DeviceSimulator {
             step();
             String payload = mapper.writeValueAsString(snapshot());
             if (client.isConnected()) {
-                client.publish(telemetryTopic, new MqttMessage(payload.getBytes(StandardCharsets.UTF_8)));
-                System.out.printf("[%s] %-8s temp=%6.1f vib=%5.2f rpm=%7.1f%s%n",
-                        Instant.now(), mode, temperature, vibration, rpm, faultActive ? "  (fault)" : "");
+                try {
+                    client.publish(telemetryTopic, new MqttMessage(payload.getBytes(StandardCharsets.UTF_8)));
+                    System.out.printf("[%s] %-8s temp=%6.1f vib=%5.2f rpm=%7.1f%s%n",
+                            Instant.now(), mode, temperature, vibration, rpm, faultActive ? "  (fault)" : "");
+                } catch (MqttException e) {
+                    System.out.println("Publish failed (" + e.getMessage() + "), waiting to reconnect...");
+                }
             } else {
                 System.out.println("Broker not reachable, waiting to reconnect...");
             }
