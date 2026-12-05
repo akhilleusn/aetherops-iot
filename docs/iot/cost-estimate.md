@@ -1,8 +1,20 @@
 # Cost estimate: 1,000 devices and 300 customers
 
 Calculator: Google Cloud Pricing Calculator, region europe-central2 (Warsaw).
-Estimate link: _paste the shared link here_
-Monthly total: _copy from the calculator_
+Estimate link: https://cloud.google.com/products/calculator/estimate-preview/CiRhMzRmOGViYS00OWNkLTRjZmEtODZlOC04MjNlNGNjYWZiMDUQAQ%3D%3D
+
+**Total: $265.19 per month (about $3,182 per year)**, list prices in USD as of December 5, 2026, no committed use discounts.
+
+| Component | Service | Monthly cost |
+|---|---|---|
+| MQTT broker | Compute Engine, e2-standard-2, 730 h, 20 GB disk | $61.79 |
+| Backend | Cloud Run, 1 vCPU / 512 MiB, "Public API" use case, 10 million requests, request-based billing | $25.19 |
+| Database | Cloud SQL for PostgreSQL, db-standard-2 (2 vCPU, 7.5 GB), 100 GB SSD | $138.81 |
+| Cache | Memorystore for Redis, Basic tier, 1 GB | $38.69 |
+| Telemetry archive | Cloud Storage, Standard, 31 GB | $0.71 |
+| **Total** | | **$265.19** |
+
+Per customer: $265.19 / 300 customers ≈ **$0.88 per customer per month**, or about **$0.27 per device per month** for 1,000 devices.
 
 ## Assumptions
 
