@@ -14,7 +14,7 @@ import java.security.cert.X509Certificate;
 import java.util.Base64;
 
 /**
- * Phase 1 Step E, item 2 (finding 5): verifies AWS SNS message signatures for the
+ * Verifies AWS SNS message signatures for the
  * cloudwatch endpoint, per docs.aws.amazon.com/sns/latest/dg/sns-verify-signature-of-
  * message-verify-message-signature.html. Unlike GitHub/PagerDuty/Grafana this is not an
  * opt-in per-tenant secret — AWS signs every SNS message unconditionally, so verification

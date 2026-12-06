@@ -33,7 +33,7 @@ class TenantIntegrationTest extends AbstractIntegrationTest {
 
     @Test
     void createTenant_noPlanOrBudgetSupplied_landsOnDefaultFreePlanWithZeroBudget() throws Exception {
-        // Phase 2 remediation, finding 7 (see STEP_REPORT.md): plan/aiMonthlyBudgetCents are no
+        // Plan/aiMonthlyBudgetCents are no
         // longer part of CreateTenantRequest at all -- every new tenant starts on FREE with a
         // zero AI budget, full stop.
         var request = new CreateTenantRequest("Acme Corp", 30);
@@ -100,7 +100,7 @@ class TenantIntegrationTest extends AbstractIntegrationTest {
 
     @Test
     void listTenants_returnsOnlyCallersOwnTenant() throws Exception {
-        // Phase 1 remediation item 3: GET /tenants must never return every tenant in the
+        // GET /tenants must never return every tenant in the
         // system — only the ones the authenticated caller belongs to, derived from the JWT.
         String alphaBody = mockMvc.perform(post("/api/v1/tenants")
                 .contentType(MediaType.APPLICATION_JSON)

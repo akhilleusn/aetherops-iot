@@ -25,10 +25,10 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * Phase 1 Step E, item 2 (finding 5): verifies provider request signatures for the three
+ * Verifies provider request signatures for the three
  * inbound alert webhooks with a confirmed, documented HMAC signing scheme (GitHub,
  * PagerDuty, Grafana) — approved for implementation after E2 recon. Sentry, VictorOps and
- * Sumo Logic are explicitly NOT handled here (unconfirmed schemes; see STEP_REPORT.md).
+ * Sumo Logic are explicitly NOT handled here.
  * AWS SNS (cloudwatch) is verified separately by SnsSignatureVerifier, called from the
  * controller, since its scheme is certificate-based rather than a shared secret checked
  * here.

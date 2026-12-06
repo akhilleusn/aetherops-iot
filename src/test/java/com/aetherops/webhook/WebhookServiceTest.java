@@ -41,7 +41,7 @@ class WebhookServiceTest {
         // real RestClient.Builder returns `this` from (fluent/mutating) -- mirror that so a
         // subsequent .build() still hits whatever a test stubs it to return.
         lenient().when(restClientBuilder.requestFactory(any())).thenReturn(restClientBuilder);
-        // Step H2 (see STEP_REPORT.md): WebhookService now takes explicit connect/read timeout
+        // WebhookService now takes explicit connect/read timeout
         // ms constructor params (see application.yml's app.webhooks.delivery-*-timeout-ms) --
         // @InjectMocks would silently fill these with 0, and HttpClient.Builder.connectTimeout
         // throws IllegalArgumentException on a non-positive Duration, so this constructs the
@@ -140,7 +140,7 @@ class WebhookServiceTest {
         verify(endpointRepository).save(argThat(ep -> ep.getSecret() != null && !ep.getSecret().isBlank()));
     }
 
-    // --- SSRF guard (Phase 2 remediation, finding 6 — see STEP_REPORT.md) ---
+    // --- SSRF guard ---
 
     @Test
     void register_privateRangeUrl_rejectedWithoutSaving() {

@@ -26,7 +26,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 /**
- * Step H2 follow-up (see STEP_REPORT.md). {@code IncidentSlackNotificationServiceTest} (the
+ * {@code IncidentSlackNotificationServiceTest} (the
  * Mockito-only suite) mocks {@link IncidentRepository}, so {@code verify(incidentRepository)
  * .save(...)} only proves {@code save()} was CALLED with the right in-memory object — it proves
  * nothing about whether that write would actually persist against a real RLS-protected
@@ -47,8 +47,7 @@ import static org.mockito.Mockito.when;
  * regardless of {@code TenantContext}. Only the {@code incidents} row write is RLS-gated, which
  * is exactly what this test isolates.
  *
- * <p>Removal verification performed for this specific change (see STEP_REPORT.md for both
- * results): {@code TenantContext.set(incident.getTenantId())} was commented out in
+ * <p>Removal verification performed for this specific change: {@code TenantContext.set(incident.getTenantId())} was commented out in
  * {@code IncidentSlackNotificationService.notify}, this test was run and observed to fail, the
  * line was restored, and the test was run again and observed to pass.
  */

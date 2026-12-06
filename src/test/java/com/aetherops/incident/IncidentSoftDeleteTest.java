@@ -95,7 +95,7 @@ class IncidentSoftDeleteTest {
     }
 
     /**
-     * Phase 1 Step D: proves the application-layer tenant check alone is sufficient — no
+     * Proves the application-layer tenant check alone is sufficient — no
      * database, no RLS involved at all. The incident genuinely exists (with tenant B's id),
      * but the repository is stubbed to answer exactly what the real
      * findByIdAndTenantId(id, callerTenantId) query would: empty, because the row's

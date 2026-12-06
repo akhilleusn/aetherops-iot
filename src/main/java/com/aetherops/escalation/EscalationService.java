@@ -20,12 +20,12 @@ import org.springframework.stereotype.Service;
  * specifically to stop a second page for the same fingerprint) — an escalation IS the second
  * page, on purpose.
  *
- * <p>Step G1 (see STEP_REPORT.md): previously fired all three channels unconditionally,
+ * <p>Previously fired all three channels unconditionally,
  * regardless of whether any of them actually worked, and recorded nothing about the outcome.
  * Now sequential-stop-on-success (paging someone three times for one incident is noise, not
  * redundancy) with every attempt's result persisted on {@link EscalationExecution}.
  *
- * <p>Step H2 (see STEP_REPORT.md): this used to run synchronously on whatever thread called it
+ * <p>This used to run synchronously on whatever thread called it
  * -- which, via {@code EscalationCheckJob}, was Spring Boot's single default {@code @Scheduled}
  * thread. No {@code TaskScheduler} bean or {@code spring.task.scheduling.*} property exists
  * anywhere in this codebase, so that one thread also runs every other scheduled job in the app
@@ -53,7 +53,7 @@ import org.springframework.stereotype.Service;
  * {@code TenantContext.set}, so correctness doesn't depend on this method having its own
  * transaction boundary.
  *
- * <p>Recon finding (see STEP_REPORT.md): this javadoc previously claimed the execution write was
+ * <p>Recon finding: this javadoc previously claimed the execution write was
  * already "transactional on its own bean" -- it wasn't. {@code executionRepository.save(execution)}
  * was called directly from {@code escalateInternal}, a private method self-invoked from
  * {@code escalate}; self-invocation bypasses the Spring AOP proxy entirely, so that write never

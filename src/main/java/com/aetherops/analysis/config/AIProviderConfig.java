@@ -29,7 +29,7 @@ public class AIProviderConfig {
     }
 
     /**
-     * Step H2 (see STEP_REPORT.md): bug found while implementing, not part of the original
+     * Bug found while implementing, not part of the original
      * finding -- this used {@code RestClient.create()}, a bare static factory that bypasses
      * Spring Boot's {@code RestClient.Builder} autoconfiguration entirely (and therefore every
      * {@code RestClientCustomizer} bean, including the default connect/read timeout this batch

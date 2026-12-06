@@ -23,7 +23,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * Phase 1 Step D, item D0(b) follow-up. TenantContextInterceptor's {@code @Before} advice
+ * Item D0(b) follow-up. TenantContextInterceptor's {@code @Before} advice
  * and Spring's own transactional advisor both default to {@code @Order(Ordered.LOWEST_PRECEDENCE)}
  * — an AOP ordering TIE. AbstractIntegrationTest's javadoc documents that the interceptor
  * "reliably wins" that tie for user-defined {@code @Transactional} service methods, but that

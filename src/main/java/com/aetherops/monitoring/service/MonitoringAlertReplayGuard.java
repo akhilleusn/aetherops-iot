@@ -9,7 +9,7 @@ import java.time.Duration;
 import java.util.UUID;
 
 /**
- * Phase 1 Step E, item 2 (finding 5) — narrow, low-value-but-cheap replay guard for the five
+ * Narrow, low-value-but-cheap replay guard for the five
  * STATIC_TOKEN webhook providers (no cryptographic signature, so no signed timestamp to check
  * a replay window against the way Grafana/Slack do). Deliberately keyed on (tenant, provider,
  * alert fingerprint) — the SAME fingerprint MonitoringAlertIngestionService already computes
@@ -21,7 +21,7 @@ import java.util.UUID;
  * minutes at the fastest) specifically so it only catches a near-immediate resend of a
  * captured request, not a legitimate periodic re-fire.
  *
- * As noted in STEP_REPORT.md: the actual security value here is limited. The existing
+ * The actual security value here is limited. The existing
  * find-or-create-against-open-incidents path in MonitoringAlertIngestionService already
  * absorbs the common case (a replay while the incident is open just bumps eventCount, harmless
  * noise). The one thing this guard adds is stopping a replay from reopening/recreating an

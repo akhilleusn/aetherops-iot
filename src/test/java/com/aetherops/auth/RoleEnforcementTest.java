@@ -21,7 +21,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 /**
- * Phase 1 Step B regression coverage: proves the @PreAuthorize role gates added to
+ * Regression coverage: proves the @PreAuthorize role gates added to
  * controllers are actually enforced, one test per tier boundary. The very first test
  * below was written and run against the controllers BEFORE MethodSecurityConfig's
  * @EnableMethodSecurity existed — it got 201, not 403, confirming @PreAuthorize is

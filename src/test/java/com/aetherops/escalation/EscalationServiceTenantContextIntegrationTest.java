@@ -32,7 +32,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 
 /**
- * Recon finding (see STEP_REPORT.md): {@code EscalationServiceTest} (the Mockito-only suite)
+ * Recon finding: {@code EscalationServiceTest} (the Mockito-only suite)
  * mocks {@link EscalationExecutionRecorder}, so {@code verify(executionRecorder).save(...)} only
  * proves the call happened -- it proves nothing about whether that write would actually persist
  * against the real, RLS-protected {@code escalation_executions} table (see V60). This test uses
@@ -46,8 +46,7 @@ import static org.mockito.Mockito.when;
  * {@code escalate} itself does on the {@code pagingExecutor} thread, and what the write it
  * triggers does once it gets there, not anything the caller does.
  *
- * <p>Removal verification performed for this specific change (see STEP_REPORT.md for both
- * results): {@code EscalationExecutionRecorder.save}'s {@code @Transactional} was commented out
+ * <p>Removal verification performed for this specific change: {@code EscalationExecutionRecorder.save}'s {@code @Transactional} was commented out
  * (reproducing the original bare, self-invoked {@code executionRepository.save(execution)} call),
  * this test was run and observed to time out waiting for the row, the annotation was restored,
  * and the test was run again and observed to pass.

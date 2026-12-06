@@ -52,7 +52,7 @@ public class IntegrationsWebhookController {
     private static final int ENVIRONMENT_MAX = 50;
 
     /**
-     * Phase 2 remediation, finding 3 (see STEP_REPORT.md): title-role text is truncated rather
+     * Title-role text is truncated rather
      * than rejected — silently dropping a third-party alert because its title is too long is
      * worse than storing a truncated one. Identifier-role fields (serviceId) are rejected via
      * {@code @Size} on the DTO instead, wherever the DTO is reachable; this helper only covers
@@ -127,7 +127,7 @@ public class IntegrationsWebhookController {
     }
 
     /**
-     * KNOWN, ACCEPTED GAP (Phase 1 Step E, finding 5): Splunk's built-in webhook alert action
+     * KNOWN, ACCEPTED GAP: Splunk's built-in webhook alert action
      * supports no custom headers, request signing, or any authentication mechanism beyond the
      * target URL itself — there is nothing this endpoint could check beyond the shared
      * X-Api-Key already required. Every other no-signature provider (Datadog, New Relic,
@@ -136,7 +136,7 @@ public class IntegrationsWebhookController {
      * header, or for Rollbar a URL query param); Splunk's built-in action has no such capability
      * to build on. Closing this would require either a third-party Splunkbase app (e.g. "Better
      * Webhooks") or dropping support for Splunk's built-in action entirely — both out of scope.
-     * This is a deliberate, documented risk acceptance, not an oversight — see STEP_REPORT.md.
+     * This is a deliberate, documented risk acceptance, not an oversight
      */
     @PostMapping("/splunk")
     @ResponseStatus(HttpStatus.ACCEPTED)
@@ -356,7 +356,7 @@ public class IntegrationsWebhookController {
         return ResponseEntity.accepted().build();
     }
 
-    /** Real AWS SNS confirmation URLs are always https://sns.{region}.amazonaws.com/... (or the .amazonaws.com.cn
+    /** Real AWS SNS confirmation URLs are always https://sns.{region}.amazonaws.com/.. (or the .amazonaws.com.cn
      *  China partition) — anything else is rejected before it's fetched, since this is a server-side request to a
      *  caller-supplied URL and only an X-Api-Key (not a privileged credential) gates who can trigger it.
      *  Shared with SnsSignatureVerifier's identical SigningCertURL check via AwsSnsHostValidator. */

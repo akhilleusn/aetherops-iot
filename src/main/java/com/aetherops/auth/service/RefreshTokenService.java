@@ -17,7 +17,7 @@ import java.util.HexFormat;
 import java.util.UUID;
 
 /**
- * Phase 1 Step C, item 4: refresh tokens used to be stored raw, and the same token stayed
+ * Refresh tokens used to be stored raw, and the same token stayed
  * valid and reusable indefinitely (no rotation at all) until its 7-day expiry or an explicit
  * revoke. Now: only a SHA-256 hash is ever persisted, every successful use rotates the token
  * (issues a new one, marks the old one used), and presenting an already-used token — the

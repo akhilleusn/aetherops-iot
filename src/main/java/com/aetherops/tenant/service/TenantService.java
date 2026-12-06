@@ -29,7 +29,7 @@ public class TenantService {
 
     @Transactional
     public TenantResponse create(CreateTenantRequest request) {
-        // Phase 2 remediation, finding 7 (see STEP_REPORT.md): plan and aiMonthlyBudgetCents
+        // Plan and aiMonthlyBudgetCents
         // are no longer client-settable -- every new tenant starts on FREE with a zero AI
         // budget; upgrades happen exclusively through SubscriptionService's Stripe checkout
         // flow (webhook-driven, on confirmed payment), never through this endpoint.
@@ -64,7 +64,7 @@ public class TenantService {
     }
 
     /**
-     * Phase 2 remediation, finding 9 (see STEP_REPORT.md): a cache entry written under the
+     * A cache entry written under the
      * old, pre-this-change {@code GenericJackson2JsonRedisSerializer} format (which embedded a
      * {@code @class} discriminator) will not deserialize against the new
      * {@code Jackson2JsonRedisSerializer<TenantResponse>}, which expects the JSON to already
@@ -82,7 +82,7 @@ public class TenantService {
         } catch (Exception e) {
             log.warn("Failed to deserialize cached tenant response for id={} (stale cache " +
                 "format from before the Jackson2JsonRedisSerializer<TenantResponse> migration " +
-                "-- see STEP_REPORT.md) -- treating as a cache miss", id, e);
+                ") -- treating as a cache miss", id, e);
             return null;
         }
     }

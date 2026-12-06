@@ -69,11 +69,11 @@ public class SlackCommandController {
     }
 
     /*
-     * Step H1 Part 2 (see STEP_REPORT.md): removed entirely rather than gated behind a feature
+     * Removed entirely rather than gated behind a feature
      * flag. Paging trips a real SMS to an on-call engineer's phone with no undo, and unlike
      * ack/resolve there is no REST equivalent whose role check this could defer to -- there is
-     * no Slack-user-to-AetherOps-user mapping in this codebase to check against at all (see
-     * STEP_REPORT.md's Option C for the real fix). A feature flag only bounds the blast radius
+     * no Slack-user-to-AetherOps-user mapping in this codebase to check against at all.
+     * Real per-user identity linking is the proper fix. A feature flag only bounds the blast radius
      * for a tenant that remembers to flip it and still leaves the command live, by default, for
      * every unauthenticated member of every other connected workspace -- a half-gated command is
      * worse than an absent one. Logged (Slack identity + service) for audit visibility even

@@ -12,7 +12,7 @@ import org.springframework.web.client.RestClient;
 import static org.mockito.Mockito.*;
 
 /**
- * Phase 2 remediation, finding 11 (see STEP_REPORT.md): {@code respondToInteraction} must
+ * {@code respondToInteraction} must
  * refuse to POST anywhere that isn't a genuine {@code hooks.slack.com} URL, independent of
  * {@code SlackSignatureFilter}'s own verification — defense in depth, matching why
  * {@code AwsSnsHostValidator} exists as a second check for SNS.

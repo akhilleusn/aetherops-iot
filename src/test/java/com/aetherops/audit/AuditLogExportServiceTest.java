@@ -77,7 +77,7 @@ class AuditLogExportServiceTest {
         assertThat(csv).contains("\"message, with, commas\"");
     }
 
-    // Phase 2 remediation, finding 10 (see STEP_REPORT.md): csvEscape must neutralize a
+    // CsvEscape must neutralize a
     // leading =, +, - or @ (CSV/formula injection), not just guard comma/quote/newline.
 
     @Test
@@ -100,7 +100,7 @@ class AuditLogExportServiceTest {
     }
 
     // resourceId is a UUID on the domain model, so a live end-to-end "=-leading resourceId"
-    // cannot actually be constructed (part of why finding 10 calls this "not exploitable
+    // cannot actually be constructed (which is why this is "not exploitable
     // today") — but the CSV column for resourceId is written through this exact same private
     // csvEscape function as message, so this proves that shared function neutralizes a
     // leading special character regardless of which column calls it.

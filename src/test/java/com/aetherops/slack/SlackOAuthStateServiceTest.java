@@ -15,8 +15,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class SlackOAuthStateServiceTest {
 
-    // Deliberately different from SIGNING_SECRET below -- Phase 3 finding 4 (see
-    // STEP_REPORT.md) gave this service its own dedicated key, separate from
+    // Deliberately different from SIGNING_SECRET below -- this service has its own dedicated key, separate from
     // app.slack.signing-secret (the Slack-provided value SlackRequestVerifier uses to verify
     // INBOUND requests). Using two different values here proves the two are no longer coupled.
     private static final String OAUTH_STATE_SECRET = "test-slack-oauth-state-secret";
@@ -49,7 +48,7 @@ class SlackOAuthStateServiceTest {
     }
 
     /**
-     * Phase 3 finding 4: proves the state token validates correctly under the new dedicated
+     * Proves the state token validates correctly under the new dedicated
      * key, and — the actual point of the fix — a state forged with what used to be the shared
      * app.slack.signing-secret value no longer validates. Before this fix, this exact input
      * would have passed verification.

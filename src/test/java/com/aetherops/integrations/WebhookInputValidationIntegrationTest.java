@@ -19,14 +19,14 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * Phase 2 remediation, findings 3, 12 and 15 (see STEP_REPORT.md): every test here proves a
+ * 12 and 15: every test here proves a
  * malformed or oversized request no longer produces an uncaught 500.
  *
  * <p>Two distinct client-error statuses are in play, both pre-existing conventions this batch
  * follows rather than invents: {@code @Valid}/{@code @Size} rejections go through
  * {@code GlobalExceptionHandler.handleValidation(MethodArgumentNotValidException)}, which this
  * codebase has always mapped to 422 (see {@code ForgotPasswordRequest}/{@code
- * ResetPasswordRequest}'s existing behavior — finding 15 explicitly says to match their
+ * ResetPasswordRequest}'s existing behavior — chosen to match their
  * pattern). The new, this-batch {@code DataIntegrityViolationException} handler is a different,
  * newly-added path and returns 400 (or 409 for a genuine unique-constraint conflict), exactly as
  * specified for that handler.
@@ -47,7 +47,7 @@ class WebhookInputValidationIntegrationTest extends AbstractIntegrationTest {
         return "x".repeat(len);
     }
 
-    // --- Finding 3: reject-via-@Size DTOs, one oversized-field case per provider ---
+    // --- Reject-via-@Size DTOs, one oversized-field case per provider ---
     // (422 — MethodArgumentNotValidException, this app's established validation-failure status)
 
     @Test
@@ -192,7 +192,7 @@ class WebhookInputValidationIntegrationTest extends AbstractIntegrationTest {
             .andExpect(status().isUnprocessableEntity());
     }
 
-    // --- Finding 3: map-derived fields (Grafana/Alertmanager) truncate rather than reject —
+    // --- Map-derived fields (Grafana/Alertmanager) truncate rather than reject —
     // proving that choice doesn't 500 either, since Bean Validation cannot reach Map values. ---
 
     @Test
@@ -212,7 +212,7 @@ class WebhookInputValidationIntegrationTest extends AbstractIntegrationTest {
             .andExpect(status().isAccepted());
     }
 
-    // --- Finding 12: MuteAlertRequest (422 — same @Valid/@Size path as above) ---
+    // --- MuteAlertRequest (422 — same @Valid/@Size path as above) ---
 
     @Test
     void muteAlert_oversizedServiceId_rejectedNotServerError() throws Exception {
@@ -228,7 +228,7 @@ class WebhookInputValidationIntegrationTest extends AbstractIntegrationTest {
             .andExpect(status().isUnprocessableEntity());
     }
 
-    // --- Finding 15: typed DTOs replacing Map<String,String> bindings (422 — same path) ---
+    // --- Typed DTOs replacing Map<String,String> bindings (422 — same path) ---
 
     @Test
     void resendVerification_missingEmail_rejectedNotServerError() throws Exception {
@@ -256,7 +256,7 @@ class WebhookInputValidationIntegrationTest extends AbstractIntegrationTest {
 
     // --- Systemic handler: a constraint violation no DTO validation covers (genuinely 400) ---
 
-    // LaunchDarklyWebhookRequest.name only has @Size (finding 3 chose reject-if-oversized, not
+    // LaunchDarklyWebhookRequest.name only has @Size (reject-if-oversized was chosen, not
     // reject-if-absent — matching the narrow scope of that finding), so a missing name is NOT
     // caught by Bean Validation at all — this request sails past @Valid untouched. It reaches
     // LaunchDarklyFlagEventService.record(), which maps it straight to

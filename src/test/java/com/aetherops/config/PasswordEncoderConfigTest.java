@@ -6,7 +6,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Phase 3 crypto cleanup (see STEP_REPORT.md): PasswordEncoderConfig was bumped from
+ * PasswordEncoderConfig was bumped from
  * BCrypt strength 10 (the no-arg default) to 12. The whole risk of that change is whether
  * passwords hashed under the old strength still authenticate — BCrypt embeds its own cost
  * factor in the hash (e.g. {@code $2a$10$...} vs {@code $2a$12$...}), so a strength-12

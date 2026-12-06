@@ -216,7 +216,7 @@ class RetentionIntegrationTest extends AbstractIntegrationTest {
     // ── helpers ──────────────────────────────────────────────────────────────
 
     private UUID createTenant(Plan plan) throws Exception {
-        // Phase 2 remediation, finding 7 (see STEP_REPORT.md): the API always creates a FREE
+        // The API always creates a FREE
         // tenant now -- plan is no longer client-settable. This test needs a specific plan to
         // exercise plan-dependent behavior, so it's set directly via the repository, bypassing
         // the API for test setup (the same principle as the fix itself: plan changes happen

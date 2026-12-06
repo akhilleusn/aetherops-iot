@@ -31,7 +31,7 @@ public class TenantDataExportService {
     private final JdbcTemplate jdbcTemplate;
 
     /**
-     * Phase 2 remediation, finding 14 (see STEP_REPORT.md): every per-table query here is raw
+     * Every per-table query here is raw
      * JDBC with an explicit {@code WHERE tenant_id = ?} bound to {@code tenantId} — but every
      * table also carries {@code FORCE ROW LEVEL SECURITY}, scoped to the CALLER's
      * {@code app.tenant_id} (propagated by {@code TenantContextInterceptor} from

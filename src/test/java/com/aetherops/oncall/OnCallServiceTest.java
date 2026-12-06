@@ -26,7 +26,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
 /**
- * Step G1 (see STEP_REPORT.md): this class had zero test coverage before this batch --
+ * This class had zero test coverage before this batch --
  * {@code IncidentPagingServiceTest}/{@code EscalationServiceTest} both mocked
  * {@code OnCallService} out entirely, so nothing ever exercised the real Twilio-calling code,
  * which is exactly why the SDK was never actually initialized for months without anyone

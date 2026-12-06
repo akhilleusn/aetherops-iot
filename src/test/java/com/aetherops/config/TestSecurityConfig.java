@@ -17,7 +17,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
  * Stays permit-all at the HTTP-authorization layer (authorizeHttpRequests) so existing tests
  * that never send a token keep working unauthenticated. But JwtAuthFilter is now wired in here
  * too — without it, SecurityContextHolder would never carry the JWT's role authority under the
- * "test" profile, and every @PreAuthorize check added for Phase 1 Step B would evaluate against
+ * "test" profile, and every @PreAuthorize check would evaluate against
  * an anonymous/absent Authentication for every test, regardless of the role asTenant() encodes
  * into the token. That would make method security look "on" while actually gating nothing.
  */

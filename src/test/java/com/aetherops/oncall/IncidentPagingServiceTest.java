@@ -148,7 +148,7 @@ class IncidentPagingServiceTest {
         assertThat(captor.getValue().service()).isEqualTo("db-svc");
     }
 
-    // --- Step G1 (see STEP_REPORT.md): a page that doesn't send must never be recorded as
+    // --- A page that doesn't send must never be recorded as
     // ENGINEER_PAGED. ---
 
     @Test
@@ -165,7 +165,7 @@ class IncidentPagingServiceTest {
         verify(timelineService, never()).record(any(), any(), eq(IncidentTimeline.TimelineEventType.ENGINEER_PAGED), any(SeverityLevel.class), any());
     }
 
-    // Step H2 (see STEP_REPORT.md): proves a slow SMS attempt does not block the push fallback
+    // Proves a slow SMS attempt does not block the push fallback
     // that follows it. onCallService.pageOnCall is bounded in production by Twilio's own
     // (tightened, see TwilioConfig) connect/read timeout -- "slow" here means "took a while and
     // then failed," simulating what a real call looks like right up against that bound, without
@@ -211,7 +211,7 @@ class IncidentPagingServiceTest {
      * (not a mocked OnCallService returning a canned failure -- the actual static
      * {@code Message.creator(...).create()} call this codebase makes), through a real
      * {@code OnCallService}, and prove the timeline records {@code PAGE_FAILED}, never
-     * {@code ENGINEER_PAGED}. Before Step G1, this exact scenario resulted in an
+     * {@code ENGINEER_PAGED}. Previously, this exact scenario resulted in an
      * AuthenticationException caught and logged three levels down, with ENGINEER_PAGED written
      * unconditionally regardless.
      */

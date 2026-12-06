@@ -27,7 +27,7 @@ public interface IncidentRepository extends JpaRepository<Incident, UUID>, JpaSp
     boolean existsByTenantId(UUID tenantId);
 
     /**
-     * Phase 1 Step D: the tenant predicate lives IN the query, not in a .filter() a future
+     * The tenant predicate lives IN the query, not in a .filter() a future
      * caller could forget to add. Deliberately returns empty (never a distinguishable
      * result) for both "no such incident" and "exists, wrong tenant" — callers must map
      * empty to a single 404, never leak the difference via a 403.

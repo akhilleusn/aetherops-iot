@@ -8,7 +8,7 @@ import java.util.Map;
 
 /**
  * Key material for {@link TotpSecretEncryptor}, keyed by version number so rotation doesn't
- * orphan existing ciphertext (Phase 3 finding 1, see STEP_REPORT.md). Bound from environment
+ * orphan existing ciphertext. Bound from environment
  * variables only, never defaulted in a committed file, e.g.:
  * <pre>
  *   APP_TOTP_ENCRYPTION_CURRENT=1

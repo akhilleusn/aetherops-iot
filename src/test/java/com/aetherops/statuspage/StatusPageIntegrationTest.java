@@ -17,7 +17,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 /**
- * Regression test, real Postgres with RLS enforced (see STEP_REPORT.md): a second tenant
+ * Regression test, real Postgres with RLS enforced: a second tenant
  * claiming a slug already owned by another tenant used to throw an uncaught
  * DataIntegrityViolationException -> 500, because the pre-check (existsBySlug) ran under the
  * caller's own RLS scope and could never see the other tenant's row. This exercises the real

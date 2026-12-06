@@ -21,7 +21,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 /**
- * Phase 1 Step E, item 2 (finding 5). A self-signed cert + key pair is generated once via
+ * A self-signed cert + key pair is generated once via
  * the JDK's own bundled keytool (there is no public java.security API to construct/sign an
  * X509Certificate — only to parse one — so this is the standard dependency-free way to get
  * real, parseable certificate bytes for a test, without adding a crypto library to the

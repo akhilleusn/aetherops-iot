@@ -9,7 +9,7 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Phase 3 finding 6 (see STEP_REPORT.md): every DTO carrying a password, token, or secret must
+ * Every DTO carrying a password, token, or secret must
  * redact it from toString() — nothing logs these DTOs today, but a record/@Data class's default
  * toString() would print the raw value verbatim if one ever were logged (a request-logging
  * filter, an exception handler that includes the request body, a stray debug log statement).

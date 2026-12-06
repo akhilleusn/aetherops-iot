@@ -22,7 +22,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 /**
- * Step H2 (see STEP_REPORT.md): ServiceNowTicketService is now pure orchestration -- see
+ * ServiceNowTicketService is now pure orchestration -- see
  * JiraTicketServiceTest's javadoc, this mirrors it exactly. The actual HTTP call moved to
  * {@link ServiceNowApiClient} (see ServiceNowApiClientTest).
  */

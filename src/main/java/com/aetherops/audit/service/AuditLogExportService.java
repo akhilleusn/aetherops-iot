@@ -73,7 +73,7 @@ public class AuditLogExportService {
     }
 
     /**
-     * Phase 2 remediation, finding 10 (see STEP_REPORT.md): this previously only guarded
+     * This previously only guarded
      * against breaking the CSV's own structure (comma/quote/newline) and did nothing about
      * CSV/formula injection — a value starting with {@code =}, {@code +}, {@code -} or
      * {@code @} is interpreted as a formula by Excel/Sheets/LibreOffice when the exported file

@@ -8,7 +8,7 @@ import java.util.Map;
 
 /**
  * Key material for {@link TicketIntegrationTokenEncryptor}, keyed by version number so rotation
- * doesn't orphan existing ciphertext (Phase 3 finding 1, see STEP_REPORT.md). Bound from
+ * doesn't orphan existing ciphertext. Bound from
  * environment variables only, never defaulted in a committed file, e.g.:
  * <pre>
  *   APP_INTEGRATIONS_TOKEN_ENCRYPTION_CURRENT=1
@@ -20,8 +20,7 @@ import java.util.Map;
  * GitHub/PagerDuty/Grafana webhook signing secrets — a different trust domain from Jira/
  * ServiceNow API tokens. Rotating a version here rotates both simultaneously; there is no way
  * to give the two their own independent version numbering without giving them independent key
- * material (i.e. actually splitting the encryptor), which is out of scope for this change. See
- * STEP_REPORT.md for why that split was deliberately deferred.
+ * material (i.e. actually splitting the encryptor), which is out of scope for this change.
  */
 @Configuration
 @ConfigurationProperties(prefix = "app.integrations.token.encryption")

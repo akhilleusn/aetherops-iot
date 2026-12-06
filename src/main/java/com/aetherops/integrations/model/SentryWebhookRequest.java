@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 /**
  * Sentry issue-alert webhook ("Internal Integration" or legacy alert webhook) payload.
  *
- * <p>Phase 2 remediation, finding 3 (see STEP_REPORT.md): {@code data.issue.project} is the
+ * <p>{@code data.issue.project} is the
  * source of {@code Incident.serviceId} (VARCHAR(100) NOT NULL) — bounded here so an oversized
  * value is rejected (400), not left to hit an uncaught constraint violation. {@code
  * data.issue.title} is NOT length-constrained here — truncated in

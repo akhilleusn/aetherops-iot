@@ -20,7 +20,7 @@ public class GatewayFilter extends OncePerRequestFilter {
     private static final String TRACE_HEADER = "X-Trace-Id";
 
     /**
-     * Phase 2 remediation, findings 1 and 8 (see STEP_REPORT.md): {@code X-Trace-Id} is
+     * {@code X-Trace-Id} is
      * attacker-controlled (unauthenticated, arrives before any auth filter) and was previously
      * accepted verbatim — unbounded length, arbitrary content — then written into every log
      * line for the request AND reflected back in the response header. A caller could inject log

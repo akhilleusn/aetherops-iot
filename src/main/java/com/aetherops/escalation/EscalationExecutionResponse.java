@@ -15,7 +15,7 @@ public class EscalationExecutionResponse {
     private int escalationLevel;
     private Instant escalatedAt;
 
-    // Step G1 (see STEP_REPORT.md): per-channel delivery outcome, so a human looking at this
+    // Per-channel delivery outcome, so a human looking at this
     // history can actually tell "SMS failed, push delivered" instead of just "escalation ran".
     private ChannelStatus smsStatus;
     private String smsDetail;

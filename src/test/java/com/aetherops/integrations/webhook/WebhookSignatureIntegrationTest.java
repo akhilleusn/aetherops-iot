@@ -29,7 +29,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * Phase 1 Step E, item 2 (finding 5): end-to-end signature verification for the three
+ * End-to-end signature verification for the three
  * approved providers (GitHub, PagerDuty, Grafana), exercised through the real filter chain
  * (MockMvc, not a direct controller call) since WebhookSignatureFilter — not the
  * controller — is what actually enforces this.

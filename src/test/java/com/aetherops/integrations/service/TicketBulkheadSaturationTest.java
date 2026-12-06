@@ -12,7 +12,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * Step H2 (see STEP_REPORT.md): {@code jira-ticket}/{@code servicenow-ticket} use resilience4j's
+ * {@code jira-ticket}/{@code servicenow-ticket} use resilience4j's
  * {@code ThreadPoolBulkhead} (via {@code @Bulkhead(type = Bulkhead.Type.THREADPOOL)} on
  * {@link JiraApiClient}/{@link ServiceNowApiClient}) specifically because -- unlike the default
  * SEMAPHORE bulkhead type, which just limits how many callers may run concurrently on their own

@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 /**
  * Rollbar notification webhook payload.
  *
- * <p>Phase 2 remediation, finding 3 (see STEP_REPORT.md): {@code data.item.project.name} is the
+ * <p>{@code data.item.project.name} is the
  * source of {@code Incident.serviceId} (VARCHAR(100) NOT NULL) — bounded here so an oversized
  * value is rejected (400). {@code data.item.title} is NOT length-constrained here — truncated
  * in {@code IntegrationsWebhookController} instead; see that controller's comment.

@@ -21,7 +21,7 @@ public class RedisConfig {
     }
 
     /**
-     * Phase 2 remediation, finding 9 (see STEP_REPORT.md): this used to be a general-purpose
+     * This used to be a general-purpose
      * {@code RedisTemplate<String, Object>} backed by {@code GenericJackson2JsonRedisSerializer},
      * which activates Jackson polymorphic typing (embeds a {@code @class} field per value so it
      * can deserialize back to arbitrary types) purely so one caller could cache one type.

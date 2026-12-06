@@ -319,7 +319,7 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * Systemic fix (see STEP_REPORT.md): closes the whole class of "unvalidated input hits a
+     * Systemic fix: closes the whole class of "unvalidated input hits a
      * DB constraint the caller never saw coming" bugs, including every site nobody has found
      * yet — not a replacement for per-site validation (which stays, and is strictly better
      * where it exists: it names the offending field, this can't). This is the backstop for

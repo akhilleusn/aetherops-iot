@@ -73,7 +73,7 @@ class PtoAwarenessServiceTest {
         assertThat(service.isUserAvailable(userId, now)).isTrue();
     }
 
-    // Step H2 (see STEP_REPORT.md): OutlookCalendarBusyStatusClient/GoogleCalendarBusyStatusClient
+    // OutlookCalendarBusyStatusClient/GoogleCalendarBusyStatusClient
     // no longer catch their own exceptions (needed so their @CircuitBreaker can actually observe
     // failures) -- this proves the fail-open guarantee still holds end-to-end now that
     // PtoAwarenessService's own catch is the only one standing between a hanging/failing

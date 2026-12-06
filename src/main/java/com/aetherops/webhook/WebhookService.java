@@ -53,7 +53,7 @@ public class WebhookService {
 
     @Async("webhookExecutor")
     public void deliver(UUID tenantId, String eventType, Object payload) {
-        // Step H2 (see STEP_REPORT.md): bug found while implementing, not part of the original
+        // Bug found while implementing, not part of the original
         // finding -- this method was already @Async (on the shared default pool) before this
         // change, dispatched from a caller (e.g. IncidentService) that has TenantContext set on
         // ITS OWN thread. TenantContext is a plain ThreadLocal (see TenantContext.java) with no
@@ -63,8 +63,7 @@ public class WebhookService {
         // policies (see V28/V60 migrations), an unset app.tenant_id makes tenant_id = NULL,
         // which never matches -- reads silently return zero rows and writes fail RLS's check.
         // Traced through the code and the RLS policy SQL, not observed against a live database
-        // (Docker/Testcontainers unavailable in this session, same as every prior step) -- see
-        // STEP_REPORT.md for why this is reported as a real, separate bug rather than assumed.
+        // so this is treated as a real, separate bug.
         TenantContext.set(tenantId);
         try {
             deliverInternal(tenantId, eventType, payload);
@@ -150,7 +149,7 @@ public class WebhookService {
     }
 
     public WebhookEndpoint register(UUID tenantId, String url, String secret) {
-        // Unreachable via any controller today (see STEP_REPORT.md) -- validating here, not
+        // Unreachable via any controller today -- validating here, not
         // only at delivery time, means the moment a controller does call this, it's already
         // safe with no further change needed.
         SsrfGuard.validate(url);

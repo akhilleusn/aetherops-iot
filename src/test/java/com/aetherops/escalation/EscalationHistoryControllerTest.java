@@ -54,7 +54,7 @@ class EscalationHistoryControllerTest {
         assertThat(response.getData().get(1).getEscalationLevel()).isEqualTo(2);
     }
 
-    // Step G1 (see STEP_REPORT.md): per-channel delivery status must actually reach the API,
+    // Per-channel delivery status must actually reach the API,
     // not just sit in the database -- otherwise "SMS failed, push delivered" is still invisible
     // to whoever is looking at this history at 3am.
     @Test

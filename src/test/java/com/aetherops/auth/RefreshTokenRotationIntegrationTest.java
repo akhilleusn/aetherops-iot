@@ -25,9 +25,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 /**
- * Phase 1 Step C, item 4: refresh tokens used to stay valid and reusable indefinitely with no
+ * Refresh tokens used to stay valid and reusable indefinitely with no
  * rotation at all. Note: nothing in the login/2FA/Google-auth flow issues a refresh token
- * today (see STEP_REPORT.md) — that's a separate, pre-existing gap left untouched here, so
+ * today — that's a separate, pre-existing gap left untouched here, so
  * these tests seed a token directly via RefreshTokenService, the same way the endpoint would
  * receive one from any future caller.
  */

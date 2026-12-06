@@ -1,4 +1,4 @@
--- Phase 1 Step B, item 4: TenantOnboardingService previously created each tenant's admin
+-- TenantOnboardingService previously created each tenant's admin
 -- with Role.MEMBER instead of Role.OWNER (fixed in application code in this same pass).
 --
 -- Restricted to tenants with exactly one user: there, that user is definitionally the

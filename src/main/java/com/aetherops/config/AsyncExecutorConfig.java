@@ -9,7 +9,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.ThreadPoolExecutor;
 
 /**
- * Step H2 (see STEP_REPORT.md): every {@code @Async} method in this codebase (Slack
+ * Every {@code @Async} method in this codebase (Slack
  * notifications, webhook delivery, paging) previously shared Spring Boot's one autoconfigured
  * default executor -- core size 8, queue capacity effectively unbounded ({@code
  * Integer.MAX_VALUE}). Because the queue never fills, the pool never grows past 8 threads and

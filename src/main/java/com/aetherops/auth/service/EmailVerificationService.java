@@ -17,7 +17,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.HexFormat;
 
 /**
- * Phase 3 finding 2 (see STEP_REPORT.md): only the SHA-256 hash of the verification token is
+ * Only the SHA-256 hash of the verification token is
  * ever persisted, the same pattern {@code PasswordResetService} already uses -- the raw token
  * exists only in the link emailed to the user and is never written to the database.
  */

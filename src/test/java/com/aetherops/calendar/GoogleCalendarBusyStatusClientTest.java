@@ -63,7 +63,7 @@ class GoogleCalendarBusyStatusClientTest {
         assertThat(client.hasAllDayOrOofEventAt("token", "primary", Instant.now())).isFalse();
     }
 
-    // Step H2 (see STEP_REPORT.md): this client no longer swallows its own exceptions -- a
+    // This client no longer swallows its own exceptions -- a
     // circuit breaker (@CircuitBreaker(name = "calendar-google") on this method) can't trip on
     // a failure it never sees. PtoAwarenessService already catches and fails open one level up
     // (see PtoAwarenessServiceTest's busyStatusClientThrows_failsOpenReturnsTrue), so the

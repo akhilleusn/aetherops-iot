@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Phase 3 finding 6 (see STEP_REPORT.md): the Jira/ServiceNow API token must never appear in toString(). */
+/** The Jira/ServiceNow API token must never appear in toString(). */
 class ConfigureTicketIntegrationRequestTest {
 
     @Test

@@ -18,7 +18,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * Phase 1 Step E, item 1 (finding 7): userId and tenantId are no longer request input at
+ * userId and tenantId are no longer request input at
  * all — RegisterPushTokenRequest doesn't carry either field anymore. These tests confirm
  * the controller derives both from the authenticated principal (CurrentUserContext /
  * TenantContext), the same ThreadLocals JwtAuthFilter/CurrentUserContextFilter/

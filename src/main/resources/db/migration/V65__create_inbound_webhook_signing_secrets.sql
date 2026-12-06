@@ -1,4 +1,4 @@
--- Phase 1 Step E, item 2 (finding 5): per-tenant opt-in signing secrets for the inbound
+-- Per-tenant opt-in signing secrets for the inbound
 -- alert-source webhooks that support provider-side request signing (GitHub, PagerDuty,
 -- Grafana). header_name/timestamp_header_name are only meaningful for Grafana, whose
 -- signature header (and optional replay-timestamp header) name is configurable on the

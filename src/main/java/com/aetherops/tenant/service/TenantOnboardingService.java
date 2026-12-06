@@ -25,7 +25,7 @@ public class TenantOnboardingService {
 
     @Transactional
     public OnboardingResult onboard(String companyName, String adminEmail, String adminPassword) {
-        // Phase 2 remediation, finding 7 (see STEP_REPORT.md): this used to take an explicit
+        // This used to take an explicit
         // Plan and pass it through to CreateTenantRequest, but that parameter was already
         // unreachable via any HTTP controller (nothing calls onboard() today) and
         // TenantService.create() now always forces Plan.FREE regardless -- kept as a silently
@@ -38,7 +38,7 @@ public class TenantOnboardingService {
         // 2. create admin user for that tenant — server-derived tenantId (response.getId()),
         // not client input, so this goes through the trusted internal path, not register().
         // Must be Role.OWNER: this is the tenant's own admin, and once role enforcement is
-        // live (Phase 1 Step B), OWNER-only actions (billing, SSO config, API keys, tenant
+        // live, OWNER-only actions (billing, SSO config, API keys, tenant
         // deletion) would otherwise be unreachable by the very account that onboarded the
         // tenant. See V63__backfill_tenant_owner_role.sql for existing tenants affected by
         // the prior Role.MEMBER default.

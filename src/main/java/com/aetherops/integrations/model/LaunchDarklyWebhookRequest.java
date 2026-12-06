@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 /**
  * LaunchDarkly audit-log webhook payload (subset used for flag-change correlation).
  *
- * <p>Phase 2 remediation, finding 3 (see STEP_REPORT.md): {@code name} is stored as
+ * <p>{@code name} is stored as
  * {@code LaunchDarklyFlagEvent.flagKey} (VARCHAR(255) NOT NULL) and {@code member.email} as
  * {@code changedBy} (VARCHAR(255)) — both bounded here so an oversized value is rejected (400).
  * {@code shortDescription}/{@code titleVerb} are stored as {@code changeDescription} (TEXT,

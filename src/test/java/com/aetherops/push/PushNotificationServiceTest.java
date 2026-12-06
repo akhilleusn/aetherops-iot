@@ -119,7 +119,7 @@ class PushNotificationServiceTest {
         assertThat(captor.getValue().get(0)).containsEntry("body", "DB down");
     }
 
-    // Step G1 (see STEP_REPORT.md): sendPageAlert used to be void and swallow this exception
+    // SendPageAlert used to be void and swallow this exception
     // with no signal to the caller at all -- same shape of problem as the Twilio bug this batch
     // fixes. Now returns false so a caller (e.g. EscalationService's SMS->push->Slack fallback)
     // can tell push didn't deliver either.

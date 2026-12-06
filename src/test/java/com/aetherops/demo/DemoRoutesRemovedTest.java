@@ -11,7 +11,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * Regression coverage for Phase 1 remediation item 1: DemoController and its
+ * Regression coverage: DemoController and its
  * unauthenticated JWT-minting endpoint must no longer exist at all, in any profile.
  */
 @AutoConfigureMockMvc

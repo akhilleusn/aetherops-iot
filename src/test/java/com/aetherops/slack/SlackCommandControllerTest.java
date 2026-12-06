@@ -97,7 +97,7 @@ class SlackCommandControllerTest {
         assertThat(response.get("text")).contains("No on-call engineer currently scheduled");
     }
 
-    // Step H1 Part 2 (see STEP_REPORT.md): /page no longer triggers paging at all -- there is no
+    // /page no longer triggers paging at all -- there is no
     // Slack-user-to-AetherOps-user mapping to authorize it, and a half-gated command (a feature
     // flag a tenant has to remember to flip) is worse than an absent one. It now always responds
     // with a redirect to the dashboard and never sends SMS, regardless of workspace or text.

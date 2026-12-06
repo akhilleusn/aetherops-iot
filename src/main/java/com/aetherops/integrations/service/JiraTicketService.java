@@ -16,7 +16,7 @@ import java.util.concurrent.TimeUnit;
  * incident-creation — that would require editing the incident-service files this package
  * intentionally leaves alone — callers (e.g. TicketController) trigger it explicitly.
  *
- * <p>Step H2 (see STEP_REPORT.md): this used to run entirely on the calling Tomcat request
+ * <p>This used to run entirely on the calling Tomcat request
  * thread with no timeout — a hanging tenant-configured Jira instance pinned that thread
  * indefinitely, and enough concurrent hangs could exhaust the whole Tomcat pool. The actual HTTP
  * call now lives in {@link JiraApiClient}, behind a circuit breaker and a {@code THREADPOOL}

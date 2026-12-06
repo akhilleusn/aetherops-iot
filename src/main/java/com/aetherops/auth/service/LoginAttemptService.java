@@ -9,7 +9,7 @@ import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Phase 1 Step C, item 3: was an in-memory ConcurrentHashMap, meaning each pod tracked its own
+ * Was an in-memory ConcurrentHashMap, meaning each pod tracked its own
  * attempt counts — N replicas gave an attacker N times the allowed attempts before any of them
  * would lock. Backed by Redis instead, so the count is shared cluster-wide.
  *

@@ -21,7 +21,7 @@ import java.util.Locale;
  * event (a date-only start, no time-of-day) or a title containing an OOO/PTO
  * keyword.
  *
- * <p>Step H2 (see STEP_REPORT.md): same reasoning as {@link OutlookCalendarBusyStatusClient} --
+ * <p>Same reasoning as {@link OutlookCalendarBusyStatusClient} --
  * this sits directly in the paging path, {@code PtoAwarenessService} already fails open on any
  * exception, so a circuit breaker here is safe and this method no longer swallows its own
  * exceptions (a swallowed exception is invisible to a circuit breaker, which would then never

@@ -79,7 +79,7 @@ class TicketIntegrationConfigServiceTest {
         assertThat(captor.getValue().getId()).isEqualTo(existing.getId());
     }
 
-    // --- SSRF guard (Phase 2 remediation, finding 4 — see STEP_REPORT.md) ---
+    // --- SSRF guard ---
 
     @Test
     void configure_privateRangeBaseUrl_rejectedWithoutSaving() {

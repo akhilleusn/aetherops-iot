@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 /**
  * VictorOps (Splunk On-Call) outbound webhook payload.
  *
- * <p>Phase 2 remediation, finding 3 (see STEP_REPORT.md): both {@code entity_id} and {@code
+ * <p>Both {@code entity_id} and {@code
  * entity_display_name} can end up as {@code Incident.serviceId} (VARCHAR(100) NOT NULL,
  * IntegrationsWebhookController prefers entity_display_name, falls back to entity_id) — both
  * bounded here so an oversized value is rejected (400). {@code state_message} (used as title)

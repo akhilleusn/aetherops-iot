@@ -62,13 +62,13 @@ analysis:
   max-evidence-summary-chars: ${ANALYSIS_MAX_EVIDENCE_SUMMARY_CHARS:4000}
 
 app:
-  # Step H2 (see STEP_REPORT.md): default connect/read timeout applied to every outbound HTTP
+  # Default connect/read timeout applied to every outbound HTTP
   # client in this app that doesn't set its own (Slack, calendar, push/Expo, the Anthropic
   # health check, AWS SNS cert/subscription-confirm calls) via RestClientTimeoutConfig's
   # RestClientCustomizer/RestTemplateCustomizer beans. Jira, ServiceNow, and webhook delivery
   # configure their own (below) since SsrfGuard.disableRedirects needs its own explicit values.
   # Short deliberately: a call that needs longer than this has already failed for this product's
-  # purposes (see STEP_REPORT.md's design discussion) -- every one of these targets (Slack API,
+  # purposes -- every one of these targets (Slack API,
   # Google/Microsoft OAuth+calendar APIs, Expo push, Anthropic's own health endpoint, AWS SNS)
   # is a well-provisioned, low-latency API in normal operation.
   http-client:
@@ -79,7 +79,7 @@ app:
   # 3s always times out. Still bounded -- a call slower than this should fail, not hang.
   anthropic:
     read-timeout-ms: ${APP_ANTHROPIC_READ_TIMEOUT_MS:60000}
-  # Step H2: dedicated, isolated thread pools for the three areas that used to share Spring
+  # Dedicated, isolated thread pools for the three areas that used to share Spring
   # Boot's one default @Async executor (core size 8, effectively unbounded queue -- see
   # AsyncExecutorConfig's javadoc for why that means no isolation and no backpressure). Bounded
   # queues + AbortPolicy (explicit here, matches Spring's own default) so a saturated area
@@ -98,7 +98,7 @@ app:
       max-pool-size: ${APP_ASYNC_WEBHOOK_MAX_POOL_SIZE:8}
       queue-capacity: ${APP_ASYNC_WEBHOOK_QUEUE_CAPACITY:100}
   jwt:
-    # Phase 1 Step B, item 6: cut from the prior 24h default. Role is a JWT claim, not
+    # Cut from the prior 24h default. Role is a JWT claim, not
     # reloaded per request, so this is also the window a demoted/removed user keeps acting
     # under their old role. 1h (not the originally-requested 15m) because the frontend
     # (index.html/dashboard.html) has no refresh-on-401 flow yet — it only ever logs the
@@ -106,7 +106,7 @@ app:
     # that refresh flow exists.
     expiry-hours: ${JWT_EXPIRY_HOURS:1}
   security:
-    # Phase 1 Step C, item 1: number of trusted reverse-proxy hops in front of the app.
+    # Number of trusted reverse-proxy hops in front of the app.
     # ClientIpResolver counts this many entries in from the RIGHT of X-Forwarded-For to find
     # the real client IP — everything to the left is attacker-suppliable. Default 1 suits a
     # single appending proxy (e.g. kubernetes/ingress.yaml). Production (GCP external
@@ -156,8 +156,7 @@ app:
     # app.slack.token.encryption.keys / .current intentionally have no entry here (like
     # app.totp.encryption), same as app.calendar.token.encryption and
     # app.integrations.token.encryption below — versioned secret master key material
-    # (AES-256 per version, see VersionedAesGcmEncryptor / Phase 3 finding 1 in
-    # STEP_REPORT.md), required via env var only, never defaulted in a committed file:
+    # (AES-256 per version, see VersionedAesGcmEncryptor), required via env var only, never defaulted in a committed file:
     #   APP_SLACK_TOKEN_ENCRYPTION_CURRENT=1
     #   APP_SLACK_TOKEN_ENCRYPTION_KEYS_1=<32-byte secret>
   # app.calendar.token.encryption and app.integrations.token.encryption are the same kind of
@@ -168,11 +167,9 @@ app:
   # app.calendar.oauth-state-secret (APP_CALENDAR_OAUTH_STATE_SECRET) and
   # app.slack.oauth-state-secret (APP_SLACK_OAUTH_STATE_SECRET) are the HMAC signing secrets
   # CalendarOAuthStateService/SlackOAuthStateService use for their respective OAuth "state"
-  # params — each its own dedicated key, deliberately NOT app.slack.signing-secret (that value
-  # is Slack-provided, for verifying INBOUND requests FROM Slack; reusing it here would couple
-  # two independent trust domains — Phase 3 finding 4, see STEP_REPORT.md). Required via env
+  # params — each its own dedicated key, deliberately NOT app.slack.signing-secret. Required via env
   # var only, never defaulted here.
-  # Step H2 (see STEP_REPORT.md): Jira/ServiceNow ticket creation timeouts + the bounded total
+  # Jira/ServiceNow ticket creation timeouts + the bounded total
   # wait TicketController's caller thread blocks on (JiraApiClient/ServiceNowApiClient run on
   # their own resilience4j THREADPOOL bulkhead, not the caller's thread -- call-timeout-ms is the
   # caller's backstop in case that pool itself is momentarily saturated, on top of the HTTP call
@@ -190,7 +187,7 @@ app:
   webhooks:
     # See MonitoringAlertReplayGuard's javadoc.
     replay-window-seconds: ${APP_WEBHOOKS_REPLAY_WINDOW_SECONDS:30}
-    # Step H2 (see STEP_REPORT.md): tenant webhook endpoints are arbitrary third-party
+    # Tenant webhook endpoints are arbitrary third-party
     # infrastructure we don't control -- a bit more slack than the default bucket since delivery
     # can involve real server-side work on the receiving end, but still short (see
     # SsrfGuard.disableRedirects, which these are passed into directly).
@@ -219,7 +216,7 @@ resilience4j:
         ignore-exceptions:
           - com.aetherops.common.exception.UsageLimitExceededException
           - com.aetherops.common.exception.ResourceNotFoundException
-      # Step H2 (see STEP_REPORT.md): jira-ticket/servicenow-ticket -- non-critical integrations,
+      # Jira-ticket/servicenow-ticket -- non-critical integrations,
       # so unlike paging it's safe (and useful) to stop attempting a POST once the provider is
       # clearly down. SsrfBlockedException ignored -- a rejected baseUrl is a permanent
       # configuration problem, not transient provider unhealthiness, so it shouldn't count toward
@@ -243,7 +240,7 @@ resilience4j:
         permitted-number-of-calls-in-half-open-state: 3
         ignore-exceptions:
           - com.aetherops.common.exception.SsrfBlockedException
-      # Step H2: calendar -- safe specifically because PtoAwarenessService already fails open on
+      # Calendar -- safe specifically because PtoAwarenessService already fails open on
       # any exception from these clients (see their javadoc); tripping the breaker just makes a
       # known-down provider fail (and therefore fail open) faster instead of waiting out a full
       # connect+read timeout on every rotation participant on every page attempt. Google and
@@ -265,7 +262,7 @@ resilience4j:
       anthropic-ai:
         max-concurrent-calls: 10
         max-wait-duration: 100ms
-  # Step H2: THREADPOOL bulkhead type (not the default SEMAPHORE) for jira-ticket/
+  # THREADPOOL bulkhead type (not the default SEMAPHORE) for jira-ticket/
   # servicenow-ticket specifically because it moves the actual HTTP call onto its own dedicated
   # pool instead of just limiting how many callers can run it concurrently on their own thread --
   # this is what "off the request thread" means for these two (see JiraTicketService's javadoc
@@ -294,7 +291,7 @@ twilio:
   account-sid: ${TWILIO_ACCOUNT_SID:}
   auth-token: ${TWILIO_AUTH_TOKEN:}
   from-number: ${TWILIO_FROM_NUMBER:}
-  # Step H2 (see STEP_REPORT.md): the Twilio SDK's own built-in default (confirmed by decompiling
+  # The Twilio SDK's own built-in default (confirmed by decompiling
   # twilio-9.0.0.jar, not assumed) is connect=10000ms / socket(read)=30500ms -- bounded, but not
   # short. Paging is the one call where a slow success is close to useless: EscalationService's
   # SMS→push→Slack fallback should already have moved on well before 30.5s. Tightened explicitly

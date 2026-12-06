@@ -26,7 +26,7 @@ import java.util.Base64;
 import java.util.List;
 
 /**
- * Phase 1 Step E, item 2 (finding 5) migration for tenants that existed before per-provider
+ * Migration for tenants that existed before per-provider
  * static-token secrets did: rather than leaving every existing Datadog/New Relic/Opsgenie/
  * Rollbar/Alertmanager integration permanently unauthenticated beyond the shared X-Api-Key,
  * generate a real secret for each on startup and give the tenant a grace period to actually
@@ -61,7 +61,7 @@ import java.util.List;
  * than not generating it at all.
  *
  * <p>There is still no self-service secrets UI or vault integration in this codebase (the same
- * gap already flagged in STEP_REPORT.md for the four HMAC providers) — the file/stdout output
+ * gap exists for the four HMAC providers) — the file/stdout output
  * above is a stopgap for getting a value out of this runner, not a secure long-term home for it.
  * The operator is expected to move each secret from the output file to wherever they actually
  * hand it to the tenant (support channel, tenant dashboard, etc.), then delete/rotate the output

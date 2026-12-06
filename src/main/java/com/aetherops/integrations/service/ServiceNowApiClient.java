@@ -21,7 +21,7 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Step H2 (see STEP_REPORT.md): the actual ServiceNow HTTP call, isolated in its own bean so
+ * The actual ServiceNow HTTP call, isolated in its own bean so
  * {@code @CircuitBreaker}/{@code @Bulkhead} take effect at all — see {@link JiraApiClient}'s
  * javadoc for why this can't just be a method on {@link ServiceNowTicketService} itself
  * (same-class self-invocation bypasses the Spring AOP proxy these annotations rely on).

@@ -11,7 +11,7 @@ import java.net.http.HttpClient;
 import java.time.Duration;
 
 /**
- * Step H2 (see STEP_REPORT.md): no bean anywhere in this codebase previously configured a
+ * No bean anywhere in this codebase previously configured a
  * connect/read timeout on the autoconfigured {@code RestClient.Builder}/{@code
  * RestTemplateBuilder} every outbound HTTP call in this app is built from -- Spring Boot's
  * default is an unbounded {@code JdkClientHttpRequestFactory} (no Apache HttpClient5/OkHttp/

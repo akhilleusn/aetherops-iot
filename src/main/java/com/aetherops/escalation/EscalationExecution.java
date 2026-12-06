@@ -19,7 +19,7 @@ import java.util.UUID;
 public class EscalationExecution {
 
     /**
-     * Step G1 (see STEP_REPORT.md): per-channel delivery outcome for one escalation step.
+     * Per-channel delivery outcome for one escalation step.
      * {@code NOT_ATTEMPTED} means this channel was never tried -- either the step's fallback
      * chain stopped at an earlier channel that already succeeded, or (e.g. Slack) there was
      * nothing configured to attempt it against. Deliberately distinct from {@code FAILED},

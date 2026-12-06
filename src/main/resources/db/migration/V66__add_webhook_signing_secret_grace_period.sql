@@ -1,4 +1,4 @@
--- Phase 1 Step E, item 2 (finding 5) migration follow-up: supports a transition window for
+-- Supports a transition window for
 -- secrets a migration backfills on a tenant's behalf (LegacyWebhookSecretBackfillRunner),
 -- as opposed to one a tenant/operator configures directly (which has no need for a grace
 -- period — it's correct from the moment it's set).

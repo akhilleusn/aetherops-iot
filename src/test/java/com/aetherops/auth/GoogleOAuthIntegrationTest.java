@@ -134,7 +134,7 @@ class GoogleOAuthIntegrationTest extends AbstractIntegrationTest {
             .isEqualTo(GOOGLE_SUB);
     }
 
-    // ── tenant binding (Phase 1 remediation item 2) ──────────────────────────
+    // ── tenant binding ──────────────────────────
 
     @Test
     void googleLogin_validToken_newUser_withoutInvitation_isRejected() throws Exception {

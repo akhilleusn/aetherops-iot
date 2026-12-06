@@ -6,7 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * Phase 1 Step E, item 1 (finding 7): userId and tenantId are NOT client input anymore —
+ * userId and tenantId are NOT client input anymore —
  * both are derived server-side from the authenticated principal
  * (CurrentUserContext.get() / TenantContext.get()) in PushTokenController. Removed from
  * this request entirely rather than accepted-and-ignored, so there's no field here a

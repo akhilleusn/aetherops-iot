@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 /**
  * GitHub "deployment_status" webhook event payload (subset used for deploy-failure alerting).
  *
- * <p>Phase 2 remediation, finding 3 (see STEP_REPORT.md): {@code repository.full_name} is the
+ * <p>{@code repository.full_name} is the
  * source of {@code Incident.serviceId} (VARCHAR(100) NOT NULL) and {@code deployment.environment}
  * is the source of {@code Incident.environment} (VARCHAR(50)) — both bounded here so an oversized
  * value is rejected (400). {@code IntegrationsWebhookController} builds its title/alertName

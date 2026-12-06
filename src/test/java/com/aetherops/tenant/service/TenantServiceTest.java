@@ -24,7 +24,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 /**
- * Phase 2 remediation, finding 9 (see STEP_REPORT.md): {@code tenantCacheRedisTemplate} is now
+ * {@code tenantCacheRedisTemplate} is now
  * scoped to {@link TenantResponse} via {@code Jackson2JsonRedisSerializer}, replacing the old
  * {@code GenericJackson2JsonRedisSerializer}-backed bean. A cache entry written under that old
  * format will fail to deserialize under the new one — this must surface as a cache miss, never

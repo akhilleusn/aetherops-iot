@@ -49,7 +49,7 @@ services:
     ports:
       - "${SERVER_PORT:-8080}:8080"
     environment:
-      # Phase 3 finding 3 (see STEP_REPORT.md): these must be the exact names Spring Boot's
+      # These must be the exact names Spring Boot's
       # relaxed binding reads (SPRING_DATASOURCE_* / APP_*), not DB_URL/DB_USERNAME/DB_PASSWORD/
       # JWT_SECRET — those were never consumed by the app, which is the only reason the
       # hardcoded JWT fallback that used to live here was inert. Every secret below fails

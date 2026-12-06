@@ -74,7 +74,7 @@ class SlackInteractivityControllerTest {
         }
     }
 
-    // Step H1 Part 2 (see STEP_REPORT.md): ack no longer mutates incident state -- an
+    // Ack no longer mutates incident state -- an
     // unauthorized ack silences escalation exactly like an unauthorized resolve does, so it's
     // now redirect-only, consistent with resolve. It still records the attempt (and the
     // presented Slack identity) to the timeline as an audit trail.

@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Phase 2 remediation, finding 16 (see STEP_REPORT.md): the dev-mode fallback (no Resend API
+ * The dev-mode fallback (no Resend API
  * key configured) used to log the live verification/reset link — including the token — at INFO.
  * That's a credential-equivalent leak if this ever runs against a real log aggregator with
  * {@code app.resend.api-key} accidentally unset in production. Now: the fallback firing, and

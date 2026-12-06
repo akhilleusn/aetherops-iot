@@ -1,4 +1,4 @@
--- Step G1 (see STEP_REPORT.md): escalation_executions previously recorded that an escalation
+-- Escalation_executions previously recorded that an escalation
 -- step ran, with no signal at all about whether any notification channel actually reached
 -- anyone. A page could fail (or never even be attempted -- Twilio was never initialized) and
 -- this table, the incident timeline, and every audit log all reported success.

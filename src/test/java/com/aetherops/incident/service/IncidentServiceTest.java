@@ -34,7 +34,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 /**
- * Phase 1 Step D: IncidentService.findById and .update have no application-layer
+ * IncidentService.findById and .update have no application-layer
  * protection beyond IncidentRepository.findByIdAndTenantId — RLS is a backstop, not the
  * primary control anymore. These are pure Mockito unit tests — no Spring context, no
  * database, no RLS involved at all — proving the application-layer tenant check ALONE is

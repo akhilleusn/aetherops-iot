@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 /**
  * PagerDuty webhook subscriptions v3 payload envelope.
  *
- * <p>Phase 2 remediation, finding 3 (see STEP_REPORT.md): {@code event.data.service.summary} is
+ * <p>{@code event.data.service.summary} is
  * the source of {@code Incident.serviceId} (VARCHAR(100) NOT NULL) — bounded here so an
  * oversized value is rejected (400). {@code event.data.title} is NOT length-constrained here —
  * truncated in {@code IntegrationsWebhookController} instead; see that controller's comment.

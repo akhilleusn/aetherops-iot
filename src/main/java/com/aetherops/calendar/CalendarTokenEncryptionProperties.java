@@ -8,7 +8,7 @@ import java.util.Map;
 
 /**
  * Key material for {@link CalendarTokenEncryptor}, keyed by version number so rotation doesn't
- * orphan existing ciphertext (Phase 3 finding 1, see STEP_REPORT.md). Bound from environment
+ * orphan existing ciphertext. Bound from environment
  * variables only, never defaulted in a committed file, e.g.:
  * <pre>
  *   APP_CALENDAR_TOKEN_ENCRYPTION_CURRENT=1

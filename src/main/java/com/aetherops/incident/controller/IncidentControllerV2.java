@@ -38,7 +38,7 @@ public class IncidentControllerV2 {
             @RequestParam(required = false) String serviceId,
             @PageableDefault(size = 20, sort = "lastSeenAt", direction = Sort.Direction.DESC) Pageable pageable
     ) {
-        // Phase 2 remediation, finding 5 sweep (see STEP_REPORT.md) -- found missing during
+        // Found missing during
         // the controller-wide sweep for this exact shape; no other endpoint in this file or
         // codebase had this specific gap.
         TenantContext.requireOwn(tenantId);

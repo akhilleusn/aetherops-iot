@@ -13,7 +13,7 @@ import java.util.Map;
 /**
  * Shared AES/GCM core for every "encrypt a secret before storing it" use case in this codebase
  * (Slack bot tokens, calendar refresh tokens, ticket-integration API tokens / inbound webhook
- * signing secrets, TOTP secrets). Closes Phase 3 finding 1 (see STEP_REPORT.md): the four
+ * signing secrets, TOTP secrets). Before this class existed, the four
  * call sites used to duplicate this logic byte-for-byte with no key identifier stored alongside
  * the ciphertext, so rotating a key made every value it had ever encrypted permanently
  * undecryptable.
@@ -142,7 +142,7 @@ public final class VersionedAesGcmEncryptor {
      *
      * @param envVarName the exact environment variable this key is read from (e.g.
      *                    {@code "APP_TOTP_ENCRYPTION_KEYS_1"}), named in the exception message
-     *                    (Phase 3 finding 3, see STEP_REPORT.md) so a failed startup tells you
+     * so a failed startup tells you
      *                    what to fix without reading the source.
      */
     public static SecretKeySpec buildKeySpec(String key, String envVarName) {

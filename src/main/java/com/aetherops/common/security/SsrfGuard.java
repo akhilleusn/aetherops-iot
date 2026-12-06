@@ -14,7 +14,7 @@ import java.net.http.HttpClient;
 import java.time.Duration;
 
 /**
- * Phase 2 remediation, findings 4/6/11 (see STEP_REPORT.md): a single, shared SSRF check used
+ * A single, shared SSRF check used
  * by every outbound call in this codebase whose target URL comes from tenant/user
  * configuration or a third-party payload (Jira/ServiceNow ticket integrations, the outbound
  * webhook-delivery feature) — one component so the three call sites can't drift apart, per
@@ -128,8 +128,7 @@ public final class SsrfGuard {
             if (reason != null) {
                 // Deliberately WARN, not DEBUG: a tenant's legitimate integration sitting
                 // behind a private IP on their own network (e.g. an on-prem Jira on 10.x) will
-                // be blocked by this guard — that's the correct default (see class javadoc /
-                // STEP_REPORT.md), but it must be diagnosable from logs, not a silent failure
+                // be blocked by this guard — that's the correct default (see class javadoc), but it must be diagnosable from logs, not a silent failure
                 // someone has to debug blind. If this ever needs supporting, the fix is an
                 // explicit per-tenant allowlist, not weakening this check.
                 log.warn("SSRF guard rejected URL for host {}: resolved address {} matched rule '{}'",
@@ -148,7 +147,7 @@ public final class SsrfGuard {
      * hands out as a fresh instance per injection point) rather than to any shared/global
      * builder, so this has no effect on unrelated outbound calls elsewhere in the app.
      *
-     * <p>Step H2 (see STEP_REPORT.md): this replaces the builder's {@code requestFactory}
+     * <p>This replaces the builder's {@code requestFactory}
      * wholesale, which used to silently discard any connect/read timeout a caller had
      * configured on the builder before passing it here — exactly the three call sites that
      * most needed a bounded timeout (Jira, ServiceNow, webhook delivery) were also the three

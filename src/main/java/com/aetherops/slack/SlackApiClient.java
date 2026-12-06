@@ -64,7 +64,7 @@ public class SlackApiClient {
     }
 
     /**
-     * Phase 2 remediation, finding 11 (see STEP_REPORT.md): {@code SlackSignatureFilter}
+     * {@code SlackSignatureFilter}
      * already verifies this payload came from Slack before this method is ever called, so
      * {@code responseUrl} should always genuinely be Slack's own. This check is defense in
      * depth, not the primary control — the same reasoning {@link

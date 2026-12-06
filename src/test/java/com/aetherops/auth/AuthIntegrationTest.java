@@ -172,7 +172,7 @@ class AuthIntegrationTest extends AbstractIntegrationTest {
             .andExpect(jsonPath("$.details.password").isNotEmpty());
     }
 
-    // ── tenant binding (Phase 1 remediation item 2) ──────────────────────────
+    // ── tenant binding ──────────────────────────
 
     @Test
     void register_withForgedTenantId_isRejected() throws Exception {

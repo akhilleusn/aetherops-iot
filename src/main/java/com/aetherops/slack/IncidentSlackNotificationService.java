@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
  * Single entry point IncidentService calls to alert Slack. Prefers the bot-token path
  * (Phase 2 OAuth install) when available — it lets us capture channel/thread_ts for later
  * postmortem transcript retrieval — and falls back to the legacy incoming-webhook notifier
- * (Phase 1) for tenants that haven't connected the interactive app.
+ * for tenants that haven't connected the interactive app.
  */
 @Service
 @RequiredArgsConstructor
@@ -25,7 +25,7 @@ public class IncidentSlackNotificationService {
 
     @Async("slackExecutor")
     public void notify(Incident incident) {
-        // Step H2 (see STEP_REPORT.md): bug found while implementing, not part of the original
+        // Bug found while implementing, not part of the original
         // finding -- this method was already @Async (on the shared default pool) before this
         // change. TenantContext is a plain ThreadLocal with no propagation across an executor
         // boundary (see WebhookService.deliver's javadoc for the full explanation, and

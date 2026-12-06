@@ -23,7 +23,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 /**
- * Step H2 (see STEP_REPORT.md): JiraTicketService is now pure orchestration -- tenant-config
+ * JiraTicketService is now pure orchestration -- tenant-config
  * lookup, then a bounded wait on {@link JiraApiClient}'s future. The actual HTTP call, SSRF
  * validation, redirect handling and JSON parsing moved to {@link JiraApiClient} (see
  * JiraApiClientTest) since Spring AOP proxies (which {@code @CircuitBreaker}/{@code @Bulkhead}
@@ -101,7 +101,7 @@ class JiraTicketServiceTest {
         assertThat(result).isEmpty();
     }
 
-    // Step H2: proves the bounded wait itself -- a future that never completes (simulating the
+    // Proves the bounded wait itself -- a future that never completes (simulating the
     // bulkhead pool being saturated, or a call that somehow outlasts its own connect/read
     // timeout) does not hang JiraTicketService's caller forever; it gives up at
     // app.integrations.jira.call-timeout-ms and returns empty, same as any other failure.

@@ -22,13 +22,12 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Step H2 (see STEP_REPORT.md): the actual Jira HTTP call, isolated in its own bean so
+ * The actual Jira HTTP call, isolated in its own bean so
  * {@code @CircuitBreaker}/{@code @Bulkhead} take effect at all. Deliberately a separate bean
  * from {@link JiraTicketService} — Spring AOP proxies (which is what these annotations rely on)
  * do not intercept same-class self-invocation, so a call from {@code JiraTicketService} into a
  * method on itself would silently skip both the circuit breaker and the bulkhead. Same
- * reasoning this codebase already applies to {@code @Async} (see the Slack package's paging
- * response service history in STEP_REPORT.md).
+ * reasoning this codebase already applies to {@code @Async}.
  *
  * <p>Lets real call failures (timeout, connection refused, SSRF-blocked baseUrl) propagate as
  * exceptions instead of swallowing them into a return value — a circuit breaker that never sees

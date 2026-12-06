@@ -26,8 +26,7 @@ import java.util.UUID;
  * sharing one key/version space purely as an implementation convenience. Rotating
  * app.integrations.token-encryption rotates both simultaneously — there is no way to give
  * webhook signing secrets their own key version numbering without giving them independent key
- * material (i.e. splitting this into its own encryptor), which is a separate change, not part
- * of Phase 3 finding 1. See STEP_REPORT.md.
+ * material (i.e. splitting this into its own encryptor), which is a separate change.
  */
 @Service
 @RequiredArgsConstructor

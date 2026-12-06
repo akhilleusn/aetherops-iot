@@ -18,7 +18,7 @@ import java.util.UUID;
  * browser GET, not something Slack HMAC-signs) can't be forged to link a
  * workspace to an attacker-chosen tenant.
  *
- * <p>Phase 3 finding 4 (see STEP_REPORT.md): uses its own dedicated key
+ * <p>Uses its own dedicated key
  * (app.slack.oauth-state-secret) rather than reusing app.slack.signing-secret.
  * That value is Slack-provided and used by {@link SlackRequestVerifier} to
  * authenticate INBOUND requests FROM Slack; this service signs this app's own

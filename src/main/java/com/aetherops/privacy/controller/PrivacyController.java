@@ -16,8 +16,7 @@ import java.util.UUID;
 
 /**
  * Most controllers in this codebase trust a caller-supplied tenantId, relying on
- * PostgreSQL RLS as the isolation backstop. Phase 2 remediation, finding 13 (see
- * STEP_REPORT.md): this comment previously claimed "3 of the 38" — stale, and by a wide
+ * PostgreSQL RLS as the isolation backstop. This comment previously claimed "3 of the 38" — stale, and by a wide
  * margin. Verified directly against the live schema (not re-derived by hand, which is how
  * the original figure went stale): 35 of the 40 tables carrying a {@code tenant_id} column
  * have {@code FORCE ROW LEVEL SECURITY} today ({@code api_keys}, {@code invitations},

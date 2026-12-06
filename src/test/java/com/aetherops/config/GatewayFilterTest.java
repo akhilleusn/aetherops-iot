@@ -15,7 +15,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 
 /**
- * Phase 2 remediation, findings 1 and 8 (see STEP_REPORT.md): X-Trace-Id must be validated as
+ * X-Trace-Id must be validated as
  * a canonical UUID, not accepted and reflected/logged verbatim.
  */
 @ExtendWith(MockitoExtension.class)

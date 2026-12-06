@@ -283,7 +283,7 @@ class TotpIntegrationTest extends AbstractIntegrationTest {
             .andExpect(status().isBadRequest());
     }
 
-    // ── Phase 1 Step C, item 2: per-partial-token brute-force lockout ─────
+    // ── Per-partial-token brute-force lockout ─────
 
     @Test
     void verify_5FailedAttempts_locksSessionEvenWithCorrectCode() throws Exception {

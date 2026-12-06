@@ -21,7 +21,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 /**
- * Phase 1 Step D: full-stack proof (real HTTP, real Postgres, real RLS) that a member of
+ * Full-stack proof (real HTTP, real Postgres, real RLS) that a member of
  * tenant A requesting tenant B's incident by ID gets 404, never 200 and never a
  * distinguishable 403 — for every IncidentController endpoint identified in D0(a), plus
  * the downstream IncidentCommandController.resolve path that shared the same unguarded
@@ -143,7 +143,7 @@ class IncidentTenantIsolationIntegrationTest extends AbstractIntegrationTest {
             .andExpect(status().isOk());
     }
 
-    // ── POST /api/v1/incidents — finding 5 (see STEP_REPORT.md): IncidentController.create()
+    // ── POST /api/v1/incidents — IncidentController.create()
     // was missing the TenantContext.requireOwn() its CQRS sibling already had ──────────────
 
     @Test
@@ -160,11 +160,11 @@ class IncidentTenantIsolationIntegrationTest extends AbstractIntegrationTest {
             .andExpect(status().isForbidden());
 
         // And prove nothing was created under either tenant despite the RLS-driven collision
-        // this used to 500 on (see STEP_REPORT.md's trace of the old failure mode).
+        // this used to 500 on.
         assertThat(incidentRepository.findAll()).isEmpty();
     }
 
-    // ── GET /api/v2/incidents — finding 5 sweep (see STEP_REPORT.md): found during the
+    // ── GET /api/v2/incidents — found during the
     // controller-wide sweep, not previously known — IncidentControllerV2.list() had the same
     // gap as v1's create() ──────────────────────────────────────────────────────────────────
 

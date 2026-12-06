@@ -10,7 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 /**
- * Phase 1 Step E, item 1 (finding 7): this used to be /api/v1/users/{userId}/push-token,
+ * This used to be /api/v1/users/{userId}/push-token,
  * with tenantId taken from the request body — both pure client input, no check that either
  * matched the caller. Any tenant member could silently overwrite another member's push
  * token, which in an incident tool means silently un-paging someone.

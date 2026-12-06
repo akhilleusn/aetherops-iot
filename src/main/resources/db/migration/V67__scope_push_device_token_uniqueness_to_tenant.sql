@@ -1,4 +1,4 @@
--- Fixes a cross-tenant collision bug (see STEP_REPORT.md): two different tenants registering
+-- Fixes a cross-tenant collision bug: two different tenants registering
 -- the SAME physical device's Expo push token threw a 500. The unique index was global
 -- (expo_push_token alone) while push_device_tokens' RLS policy scopes every query to the
 -- caller's own tenant_id -- so tenant B's upsert-lookup never saw tenant A's existing row for

@@ -40,7 +40,7 @@ public class MonitoringWebhookController {
     private static final int ENVIRONMENT_MAX = 50;
 
     /**
-     * Phase 2 remediation, finding 3 (see STEP_REPORT.md): Alertmanager's labels/annotations are
+     * Alertmanager's labels/annotations are
      * Map&lt;String,String&gt; — Bean Validation cannot constrain map values — so this truncates
      * rather than rejects, matching IntegrationsWebhookController#truncate's Grafana handling of
      * the identical payload shape.

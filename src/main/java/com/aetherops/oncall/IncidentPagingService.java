@@ -18,7 +18,7 @@ import java.util.UUID;
  * AlertDeduplication gates repeat pages for the same flapping alert. Pages both the on-call
  * phone (SMS, Phase 1) and any registered mobile devices for the tenant (push, Phase 6).
  *
- * <p>Step G1 (see STEP_REPORT.md): {@code @Async} moved here from {@code OnCallService.pageOnCall}
+ * <p>{@code @Async} moved here from {@code OnCallService.pageOnCall}
  * -- callers of this method (incident ingestion) shouldn't block on Twilio/Expo HTTP latency, but
  * the outcome must still be recorded by whichever method owns firing the call, not swallowed by a
  * void async method further down with nothing above it able to observe the result. SMS and push
@@ -39,7 +39,7 @@ public class IncidentPagingService {
 
     @Async("pagingExecutor")
     public void maybePage(UUID tenantId, UUID incidentId, String serviceId, String title, IncidentSeverity severity) {
-        // Step H2 (see STEP_REPORT.md): bug found while implementing, not part of the original
+        // Bug found while implementing, not part of the original
         // finding -- this method was already @Async (on the shared default pool) before this
         // change. TenantContext is a plain ThreadLocal with no propagation across an executor
         // boundary (see WebhookService.deliver's javadoc for the full explanation), so

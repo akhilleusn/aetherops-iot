@@ -97,7 +97,7 @@ class EmailVerificationServiceTest {
     }
 
     /**
-     * Phase 3 finding 2 (see STEP_REPORT.md): proves the raw token is never persisted -- only
+     * Proves the raw token is never persisted -- only
      * its SHA-256 hash is ever written to the User entity -- and that end-to-end verification
      * (send email, extract the raw token from the link, verify with it) still works.
      */

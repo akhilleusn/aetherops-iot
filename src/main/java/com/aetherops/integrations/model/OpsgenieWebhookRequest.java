@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * Opsgenie "outgoing webhook" integration payload.
  *
- * <p>Phase 2 remediation, finding 3 (see STEP_REPORT.md): {@code alert.source} is the source of
+ * <p>{@code alert.source} is the source of
  * {@code Incident.serviceId} (VARCHAR(100) NOT NULL) — bounded here so an oversized value is
  * rejected (400). {@code alert.message} (used as title) is NOT length-constrained here —
  * truncated in {@code IntegrationsWebhookController} instead; see that controller's comment.

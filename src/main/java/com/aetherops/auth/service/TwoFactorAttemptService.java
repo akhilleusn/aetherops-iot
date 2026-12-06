@@ -12,7 +12,7 @@ import java.time.Duration;
 import java.util.HexFormat;
 
 /**
- * Phase 1 Step C, item 2: a 6-digit TOTP code (1,000,000 possibilities) is brute-forceable
+ * A 6-digit TOTP code (1,000,000 possibilities) is brute-forceable
  * once an attacker already has a valid password — LoginAttemptService only guards login itself,
  * not the 2FA step after it. This locks the SESSION (identified by its partial token), not the
  * account, after 5 failed code attempts — recovery is simply logging in again, which mints a

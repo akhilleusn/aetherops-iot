@@ -19,7 +19,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 /**
- * Phase 1 Step E, item 1 (finding 7): POST /api/v1/users/{userId}/push-token used to take
+ * POST /api/v1/users/{userId}/push-token used to take
  * userId from the path and tenantId from the body — both pure client input, no self-check.
  * Any tenant member could overwrite another member's push token, silently un-paging them.
  * Now userId/tenantId come only from the authenticated principal (CurrentUserContext /
@@ -94,7 +94,7 @@ class PushTokenIntegrationTest extends AbstractIntegrationTest {
         assertThat(saved.getTenantId()).isNotEqualTo(victimTenantId);
     }
 
-    // Regression test for the cross-tenant collision bug (see STEP_REPORT.md): the same
+    // Regression test for the cross-tenant collision bug: the same
     // physical device's expoPushToken registered by two DIFFERENT tenants used to hit a 500
     // (RLS hid tenant A's row from tenant B's lookup, then the global unique index rejected
     // tenant B's insert anyway). With uniqueness scoped to (tenant_id, expo_push_token), both

@@ -117,7 +117,7 @@ class VersionedAesGcmEncryptorTest {
     }
 
     /**
-     * Phase 3 finding 3 (see STEP_REPORT.md): the error must name the exact env var and
+     * The error must name the exact env var and
      * constraint so a failed startup is self-explanatory without reading the source.
      */
     @Test

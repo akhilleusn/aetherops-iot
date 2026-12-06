@@ -21,7 +21,7 @@ import java.util.Locale;
  * back to a subject-text check for tenants that mark PTO with a plain all-day
  * event instead of setting showAs.
  *
- * <p>Step H2 (see STEP_REPORT.md): this call sits directly in the paging path --
+ * <p>This call sits directly in the paging path --
  * {@code OnCallService.pageOnCall()} calls it (via {@code PtoAwarenessService}) before Twilio,
  * for every rotation participant with an Outlook connection. {@code PtoAwarenessService}
  * already catches every exception per-connection and fails open ("assume available"), so a

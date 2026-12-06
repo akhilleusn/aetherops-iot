@@ -14,7 +14,7 @@ public class CreateTenantRequest {
     @Size(min = 2, max = 100, message = "name must be between 2 and 100 characters")
     private String name;
 
-    // Phase 2 remediation, finding 7 (see STEP_REPORT.md): plan and aiMonthlyBudgetCents were
+    // Plan and aiMonthlyBudgetCents were
     // removed from this request -- a client could declare its own billing plan (PlanLimits
     // grants GROWTH tenants unlimited AI-analysis calls against real Anthropic API spend) and
     // an unbounded aiMonthlyBudgetCents (which turned out to be write-only -- never read or

@@ -13,7 +13,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * Step H2 (see STEP_REPORT.md): {@link RestClientTimeoutConfig}'s {@link RestClientCustomizer}
+ * {@link RestClientTimeoutConfig}'s {@link RestClientCustomizer}
  * bean is what gives every default-built {@code RestClient.Builder} in this app (Slack, calendar,
  * push/Expo, the Anthropic health check, AWS SNS cert/subscription-confirm calls) a bounded
  * connect/read timeout -- Jira, ServiceNow, and webhook delivery use a different, separately-

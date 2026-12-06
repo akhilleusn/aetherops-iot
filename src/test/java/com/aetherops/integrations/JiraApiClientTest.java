@@ -23,7 +23,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
 /**
- * Step H2 (see STEP_REPORT.md): the actual Jira HTTP call -- SSRF validation, redirect
+ * The actual Jira HTTP call -- SSRF validation, redirect
  * handling, and JSON parsing. See JiraTicketServiceTest for the orchestration-level tests
  * (config lookup, bounded-wait timeout), and SsrfGuardTest for the real-timeout test against a
  * local server (this class's baseUrl always goes through SsrfGuard.validate() first, which
@@ -100,11 +100,11 @@ class JiraApiClientTest {
         assertThat(result).isEmpty();
     }
 
-    // Step H2: this is the behavior change from before the refactor -- a real call failure now
+    // This is the behavior change from before the refactor -- a real call failure now
     // propagates as an exceptionally-completed future instead of being swallowed into
     // Optional.empty() here. A circuit breaker that never sees a failure can never trip (see
     // this class's javadoc); JiraTicketService is the layer that catches and converts to empty.
-    // Step H2: in production this exception surfaces via a failed CompletableFuture -- the
+    // In production this exception surfaces via a failed CompletableFuture -- the
     // resilience4j ThreadPoolBulkhead AOP proxy is what submits this method's body to its own
     // pool and wraps a synchronous throw into an exceptionally-completed future. This is a plain
     // unit test with no Spring context, so no proxy is involved -- the method body runs directly
@@ -123,7 +123,7 @@ class JiraApiClientTest {
             .hasMessage("network error");
     }
 
-    // --- SSRF guard (Phase 2 remediation, finding 4 — see STEP_REPORT.md) ---
+    // --- SSRF guard ---
 
     private TenantTicketIntegration configWithBaseUrl(String baseUrl) {
         TenantTicketIntegration config = config();

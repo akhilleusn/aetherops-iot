@@ -74,7 +74,7 @@ class JwtServiceTest {
     }
 
     /**
-     * Phase 3 finding 8 (see STEP_REPORT.md): JwtService now allows 30s of clock-skew
+     * JwtService now allows 30s of clock-skew
      * tolerance, so "expired" here must be well beyond that tolerance to unambiguously test
      * expiry rejection rather than racing the tolerance window (an exp of "now", as this test
      * used to construct via a 0-hour-expiry token, would now be accepted).
@@ -86,7 +86,7 @@ class JwtServiceTest {
     }
 
     /**
-     * Phase 3 finding 8: the actual point of the fix — a token that expired only moments ago
+     * The actual point of the fix — a token that expired only moments ago
      * (well within the 30s tolerance) must still validate, so ordinary clock drift across
      * replicas doesn't produce spurious 401s right at the expiry boundary.
      */

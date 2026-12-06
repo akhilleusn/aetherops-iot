@@ -19,7 +19,7 @@ import java.util.Map;
  * reuses this class (and therefore this key/version space) for a different trust domain —
  * inbound GitHub/PagerDuty/Grafana webhook signing secrets, not Jira/ServiceNow tokens.
  * Rotating a version here rotates both at once. See
- * {@link TicketIntegrationTokenEncryptionProperties} and STEP_REPORT.md.
+ * {@link TicketIntegrationTokenEncryptionProperties}.
  */
 @Component
 @Slf4j

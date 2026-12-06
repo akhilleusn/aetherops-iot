@@ -85,7 +85,7 @@ public class SlackInteractivityController {
         String actionId = action.path("action_id").asText("");
 
         /*
-         * Step H1 Part 2 (see STEP_REPORT.md): there is no Slack-user-to-AetherOps-user
+         * There is no Slack-user-to-AetherOps-user
          * mapping anywhere in this codebase, so this handler can only ever prove "someone in
          * the connected Slack workspace clicked this" -- never "an authorized AetherOps user
          * did." The REST equivalent of both actions (IncidentController.update,
@@ -96,8 +96,8 @@ public class SlackInteractivityController {
          * action executes anymore: both redirect to the dashboard, where the existing role
          * check already applies, and both record the attempt (including the presented Slack
          * identity) to the incident timeline as an audit trail -- accountability, not an
-         * authorization check. Until real per-user identity linking exists (see
-         * STEP_REPORT.md's Option C), this is the ceiling of what this endpoint can safely do.
+         * authorization check. Until real per-user identity linking exists,
+         * this is the ceiling of what this endpoint can safely do.
          */
         TenantContext.set(workspace.getTenantId());
         try {

@@ -35,7 +35,7 @@ public class TenantErasureService {
     private final JdbcTemplate jdbcTemplate;
 
     /**
-     * Phase 2 remediation, finding 14 (see STEP_REPORT.md): every query in this method is raw
+     * Every query in this method is raw
      * JDBC with an explicit {@code WHERE tenant_id = ?} bound to {@code tenantId} — but every
      * table involved also carries {@code FORCE ROW LEVEL SECURITY}, scoped to the CALLER's
      * {@code app.tenant_id} (propagated by {@code TenantContextInterceptor} from

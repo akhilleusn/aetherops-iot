@@ -11,7 +11,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * Step G1 (see STEP_REPORT.md): {@code Twilio.init(accountSid, authToken)} was never called
+ * {@code Twilio.init(accountSid, authToken)} was never called
  * anywhere in this codebase -- every {@code Message.creator(...).create()} call in
  * {@link com.aetherops.oncall.OnCallService} threw {@code AuthenticationException} before any
  * network call was even attempted, caught, logged, and silently treated as a successful page.
@@ -19,7 +19,7 @@ import org.springframework.context.annotation.Configuration;
  * if credentials are present, otherwise log loudly and leave the feature disabled rather than
  * crash the whole app over one optional integration.
  *
- * <p>Step H2 (see STEP_REPORT.md): the Twilio Java SDK is NOT built on Spring's
+ * <p>The Twilio Java SDK is NOT built on Spring's
  * {@code RestClient} (nothing in this codebase's HTTP-client timeout work reaches it) -- it has
  * its own internal Apache HttpClient 4 (`com.twilio.http.NetworkHttpClient`), whose *default*
  * timeouts (decompiled from {@code com.twilio.http.HttpClient}'s static initializer in

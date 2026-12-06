@@ -11,7 +11,7 @@ import java.util.List;
  * New Relic alerts/applied-intelligence workflow webhook payload (customer-configurable, this
  * covers the documented default fields).
  *
- * <p>Phase 2 remediation, finding 3 (see STEP_REPORT.md): {@code entitiesData.entities[].name}
+ * <p>{@code entitiesData.entities[].name}
  * is the source of {@code Incident.serviceId} (VARCHAR(100) NOT NULL, verified against
  * {@code V1__create_initial_schema.sql}) — bounded here with {@code @Size} so an oversized
  * value is cleanly rejected (400) rather than reaching an uncaught constraint violation.

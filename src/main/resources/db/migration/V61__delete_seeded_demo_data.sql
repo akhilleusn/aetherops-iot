@@ -1,5 +1,5 @@
 -- Removes the demo user/tenant/incidents seeded by DemoDataInitializer (deleted as part of
--- Phase 1 remediation — the demo tenant's well-known credentials and its public,
+-- The demo tenant's well-known credentials and its public,
 -- unauthenticated JWT-minting endpoint were a takeover vector). New deployments never seed
 -- this data again; this cleans up data already written to databases that ran with
 -- demo.mode=true.

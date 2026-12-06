@@ -7,7 +7,7 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Phase 3 finding 6 (see STEP_REPORT.md): the one-time plaintext API key must never appear in toString(). */
+/** The one-time plaintext API key must never appear in toString(). */
 class CreateApiKeyResponseTest {
 
     @Test

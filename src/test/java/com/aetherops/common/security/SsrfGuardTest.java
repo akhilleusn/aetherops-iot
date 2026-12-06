@@ -15,7 +15,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * Phase 2 remediation, findings 4/6/11 (see STEP_REPORT.md). All "accepted" and "rejected"
+ * All "accepted" and "rejected"
  * cases use IP literals (e.g. 8.8.8.8), never hostnames, so this test never depends on real
  * DNS resolution succeeding for a specific domain — {@code SsrfGuard.validate} genuinely
  * resolves whatever host it's given, and an IP literal needs no resolution at all.
@@ -205,7 +205,7 @@ class SsrfGuardTest {
         assertThat(targetHits.get()).isZero();
     }
 
-    // --- Step H2 (see STEP_REPORT.md): configured timeout actually bounds the call ---
+    // --- Configured timeout actually bounds the call ---
     //
     // Proves disableRedirects' connect/read timeout parameters are real, against a real local
     // server, not a mock -- the exact mechanism JiraApiClient, ServiceNowApiClient, and

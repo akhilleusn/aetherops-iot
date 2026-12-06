@@ -109,7 +109,7 @@ class EscalationServiceTest {
         verify(pushNotificationService).sendPageAlert(eq(tenantId), contains("ESCALATED"), eq("DB down"));
     }
 
-    // Step H2 (see STEP_REPORT.md): the paging path specifically must not have a slow SMS
+    // The paging path specifically must not have a slow SMS
     // attempt block the push/Slack fallback -- in production, onCallService.pageOnCall is
     // bounded by Twilio's own (tightened, see TwilioConfig) connect/read timeout; this simulates
     // a call that takes a while right up against that bound and then fails, and proves push
@@ -171,7 +171,7 @@ class EscalationServiceTest {
         verifyNoInteractions(slackConversationService);
     }
 
-    // --- Step G1 (see STEP_REPORT.md): per-channel delivery status, sequential fallback. ---
+    // --- Per-channel delivery status, sequential fallback. ---
 
     @Test
     void escalate_smsAccepted_recordsSmsAcceptedAndOtherChannelsNotAttempted() {
@@ -237,7 +237,7 @@ class EscalationServiceTest {
      * The test that is the whole point of this batch: force the REAL Twilio SDK call to throw
      * through a real {@code OnCallService} (not a mocked one returning a canned failure), and
      * prove the saved {@code EscalationExecution} shows {@code smsStatus == FAILED}. Before
-     * Step G1, this exact scenario resulted in an AuthenticationException caught and logged
+     * This exact scenario resulted in an AuthenticationException caught and logged
      * three levels down, with no record anywhere that the page never went out.
      */
     @Test

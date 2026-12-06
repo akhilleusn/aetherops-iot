@@ -25,14 +25,14 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * Step H2 follow-up (see STEP_REPORT.md). {@code IncidentPagingServiceTest} (the Mockito-only
+ * {@code IncidentPagingServiceTest} (the Mockito-only
  * suite) mocks {@link AlertDeduplication} entirely, so nothing in that suite would notice if
  * {@code IncidentPagingService.maybePage}'s {@code TenantContext.set(tenantId)} were removed —
  * the mock doesn't care what {@code TenantContext} holds when it's invoked. This test uses a
  * real {@link AlertDeduplication} bean backed by a real {@link AlertDeduplicationRepository}
  * against real Postgres with RLS enforced (via {@link AbstractIntegrationTest}, non-superuser
  * {@code app_user} role, {@code FORCE ROW LEVEL SECURITY}), so it actually exercises the
- * INSERT that Step H2's recon traced through the RLS SQL: with {@code app.tenant_id} unset,
+ * INSERT traced through the RLS SQL: with {@code app.tenant_id} unset,
  * that INSERT is rejected by the {@code deduplicated_alerts} table's RLS policy, the exception
  * propagates out of the {@code @Async void} method to Spring's default async-exception handler
  * (logged, dropped), and {@code onCallService.pageOnCall(...)} is never reached.
@@ -45,8 +45,7 @@ import static org.mockito.Mockito.when;
  * inside {@code maybePage} itself, running on the {@code pagingExecutor} thread, is what makes
  * this work.
  *
- * <p>Removal verification performed for this specific change (see STEP_REPORT.md for both
- * results): {@code TenantContext.set(tenantId)} was commented out in
+ * <p>Removal verification performed for this specific change: {@code TenantContext.set(tenantId)} was commented out in
  * {@code IncidentPagingService.maybePage}, this test was run and observed to fail, the line was
  * restored, and the test was run again and observed to pass.
  */

@@ -132,7 +132,7 @@ class OnboardingStatusIntegrationTest extends AbstractIntegrationTest {
     }
 
     private void registerAdmin(UUID tenantId) throws Exception {
-        // Registration can no longer take a tenantId directly (Phase 1 remediation item 2) —
+        // Registration can no longer take a tenantId directly —
         // join this specific pre-created tenant via a server-issued invitation instead.
         String email = "admin-" + UUID.randomUUID() + "@example.com";
         String token = InvitationTokenGenerator.generateToken();

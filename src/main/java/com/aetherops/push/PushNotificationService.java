@@ -26,7 +26,7 @@ public class PushNotificationService {
         // Scoped by (tenantId, expoPushToken), matching the DB's unique index (V67) and the
         // RLS policy's own tenant scoping -- a lookup by token alone would be blind to another
         // tenant's registration of the same physical device (RLS hides it), which used to fall
-        // through into an INSERT that then collided with it anyway. See STEP_REPORT.md.
+        // through into an INSERT that then collided with it anyway.
         PushDeviceToken token = tokenRepository.findByTenantIdAndExpoPushToken(tenantId, expoPushToken)
             .orElseGet(() -> PushDeviceToken.builder().expoPushToken(expoPushToken).build());
         token.setUserId(userId);
@@ -40,7 +40,7 @@ public class PushNotificationService {
 
     /**
      * Best-effort — a failed/unreachable Expo push service must never block incident paging.
-     * Returns whether the provider accepted the send (Step G1, see STEP_REPORT.md — this used
+     * Returns whether the provider accepted the send (this used
      * to be {@code void}, so callers had no way to know push failed either, same shape of
      * problem as the Twilio SMS bug this batch fixes, just lower stakes since it's explicitly
      * best-effort). {@code false} covers both "no devices registered" and a failed/unreachable

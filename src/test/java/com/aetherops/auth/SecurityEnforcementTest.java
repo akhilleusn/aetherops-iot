@@ -71,7 +71,7 @@ class SecurityEnforcementTest extends AbstractIntegrationTest {
 
     @Test
     void createTenant_noToken_returns401() throws Exception {
-        // Phase 1 remediation item 3: an unauthenticated caller must not be able to create a
+        // An unauthenticated caller must not be able to create a
         // tenant — that bypasses plan limits/billing and hands an attacker a foothold tenant.
         // Uses the real SecurityConfig (this class doesn't set @ActiveProfiles("test")),
         // unlike TenantIntegrationTest, whose "test" profile loads a permit-all

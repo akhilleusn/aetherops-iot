@@ -4,7 +4,7 @@
 -- BEFORE tenant context can exist at all. V60 added FORCE ROW LEVEL SECURITY to status_pages
 -- without carving out this one legitimate, necessary exception: with app.tenant_id unset,
 -- "tenant_id = NULL" is never true in SQL, so the existing tenant_isolation policy silently
--- matched zero rows for every slug, unconditionally. See STEP_REPORT.md.
+-- matched zero rows for every slug, unconditionally.
 --
 -- Fix: a SECOND, narrowly-scoped SELECT-only permissive policy, visible only while a
 -- transaction-local flag is set -- and the ONLY thing that ever sets that flag is the function

@@ -23,7 +23,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
 /**
- * Step H2 (see STEP_REPORT.md): the actual ServiceNow HTTP call. See ServiceNowTicketServiceTest
+ * The actual ServiceNow HTTP call. See ServiceNowTicketServiceTest
  * for orchestration-level tests, and JiraApiClientTest (same shape) for the real-timeout test
  * against a local server -- not duplicated here to keep this file focused; the timeout mechanism
  * (SsrfGuard.disableRedirects + JdkClientHttpRequestFactory) is identical code shared by both.

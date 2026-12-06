@@ -25,7 +25,7 @@ import static org.springframework.test.web.client.match.MockRestRequestMatchers.
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
 /**
- * Phase 1 Step C, item 5: GoogleTokenVerifier checked aud but never read email_verified —
+ * GoogleTokenVerifier checked aud but never read email_verified —
  * an unverified email means Google hasn't confirmed the caller owns it, so accepting the token
  * anyway would let anyone claim an unverified address (including one matching an existing
  * AetherOps account, via GoogleAuthService's email-match linking).
@@ -116,7 +116,7 @@ class GoogleTokenVerifierTest {
     }
 
     /**
-     * Phase 3 finding 7 (see STEP_REPORT.md, UNVERIFIED at audit time): the raw Google ID token
+     * The raw Google ID token
      * is embedded in the tokeninfo request URL. Spring's RestTemplate embeds the resolved
      * request URI in a RestClientException's message on I/O failure (e.g. ResourceAccessException
      * "I/O error on GET request for \"<url>\": ..."), so logging e.getMessage() unfiltered would

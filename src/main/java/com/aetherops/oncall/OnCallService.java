@@ -22,7 +22,7 @@ public class OnCallService {
     private PtoAwarenessService ptoAwarenessService;
 
     /**
-     * Step G1 (see STEP_REPORT.md): what actually happened when a page was attempted --
+     * What actually happened when a page was attempted --
      * distinguishes "the provider accepted the send request" from every reason it might not
      * have, so a caller can decide what to do next instead of the outcome being silently
      * swallowed. {@code ACCEPTED} deliberately does NOT mean "delivered" -- Twilio's
@@ -39,7 +39,7 @@ public class OnCallService {
     }
 
     /**
-     * No longer {@code @Async} (Step G1) -- a fire-and-forget void that swallows its own
+     * No longer {@code @Async} -- a fire-and-forget void that swallows its own
      * exception is exactly why a permanently-broken SMS provider went unnoticed: nothing above
      * this method could ever observe the failure. Now synchronous and returns a {@link PageResult}
      * so every caller decides its own concurrency strategy and actually records what happened.

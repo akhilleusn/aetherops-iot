@@ -13,7 +13,7 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Phase 1 Step C, item 3: LoginAttemptService moved from an in-memory ConcurrentHashMap to
+ * LoginAttemptService moved from an in-memory ConcurrentHashMap to
  * Redis, so this now needs a real Redis (via AbstractIntegrationTest's Testcontainers instance)
  * rather than being a pure in-process unit test.
  */

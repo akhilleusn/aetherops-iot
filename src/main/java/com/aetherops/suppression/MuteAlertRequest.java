@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 import java.time.Instant;
 
 /**
- * Phase 2 remediation, finding 12 (see STEP_REPORT.md): {@code @Size} limits below match
+ * {@code @Size} limits below match
  * {@code alert_suppression_rules}' actual column widths (V52__create_alert_suppression_rules.sql)
  * exactly, so an oversized value is rejected (400) rather than hitting an uncaught constraint
  * violation. All four columns are nullable, so {@code @Size} alone (no {@code @NotBlank}) is

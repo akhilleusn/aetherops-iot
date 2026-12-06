@@ -31,7 +31,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 /**
- * Regression test for the dead public status page (see STEP_REPORT.md): resolveTenantIdForSlug
+ * Regression test for the dead public status page: resolveTenantIdForSlug
  * ran under ordinary RLS with no app.tenant_id ever set for an anonymous request, so it silently
  * matched zero rows for every slug, forever. Deliberately never calls {@code asTenant(...)}
  * anywhere in this file — a real anonymous visitor has no JWT and no tenant context, which is

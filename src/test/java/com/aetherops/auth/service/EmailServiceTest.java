@@ -14,7 +14,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Phase 2 remediation, finding 16 (see STEP_REPORT.md): the dev-mode fallback must never write
+ * The dev-mode fallback must never write
  * a live verification/reset token or link to the logs unless the caller has explicitly opted
  * in via {@code app.resend.expose-dev-links}.
  */
