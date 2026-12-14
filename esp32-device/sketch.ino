@@ -161,6 +161,7 @@ void setup() {
   connectWifi();
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
   mqtt.setBufferSize(512);
+  mqtt.setKeepAlive(90);
   mqtt.setCallback(onCommand);
   connectMqtt();
 }
