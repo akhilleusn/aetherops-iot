@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "author": "Zeyt Ates",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "potTemp", "top": -120, "left": -220, "attrs": { "label": "Temperature" } },
+    { "type": "wokwi-potentiometer", "id": "potVib", "top": 40, "left": -220, "attrs": { "label": "Vibration" } },
+    { "type": "wokwi-led", "id": "ledRun", "top": -80, "left": 200, "attrs": { "color": "green", "label": "RUNNING" } },
+    { "type": "wokwi-led", "id": "ledRed", "top": -80, "left": 250, "attrs": { "color": "yellow", "label": "REDUCED" } },
+    { "type": "wokwi-led", "id": "ledStop", "top": -80, "left": 300, "attrs": { "color": "red", "label": "SHUTDOWN" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 20, "left": 180, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 20, "left": 230, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 20, "left": 280, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-lcd1602", "id": "lcd", "top": 180, "left": 180, "attrs": { "pins": "i2c" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "potTemp:VCC", "esp:3V3", "red", [] ],
+    [ "potTemp:GND", "esp:GND.1", "black", [] ],
+    [ "potTemp:SIG", "esp:34", "orange", [] ],
+    [ "potVib:VCC", "esp:3V3", "red", [] ],
+    [ "potVib:GND", "esp:GND.1", "black", [] ],
+    [ "potVib:SIG", "esp:35", "purple", [] ],
+    [ "ledRun:A", "esp:25", "green", [] ],
+    [ "ledRed:A", "esp:26", "gold", [] ],
+    [ "ledStop:A", "esp:27", "red", [] ],
+    [ "ledRun:C", "r1:1", "black", [] ],
+    [ "ledRed:C", "r2:1", "black", [] ],
+    [ "ledStop:C", "r3:1", "black", [] ],
+    [ "r1:2", "esp:GND.2", "black", [] ],
+    [ "r2:2", "esp:GND.2", "black", [] ],
+    [ "r3:2", "esp:GND.2", "black", [] ],
+    [ "lcd:VCC", "esp:5V", "red", [] ],
+    [ "lcd:GND", "esp:GND.3", "black", [] ],
+    [ "lcd:SDA", "esp:21", "blue", [] ],
+    [ "lcd:SCL", "esp:22", "cyan", [] ]
+  ],
+  "dependencies": {}
+}
