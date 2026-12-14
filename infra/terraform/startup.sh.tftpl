@@ -1,0 +1,32 @@
+#!/bin/bash
+set -e
+
+if command -v docker >/dev/null; then
+  exit 0
+fi
+
+apt-get update
+apt-get install -y docker.io openssl
+systemctl enable --now docker
+
+docker network create aetherops-net
+
+docker run -d --name emqx --restart unless-stopped --network aetherops-net \
+  -p 1883:1883 -p 18083:18083 \
+  -e EMQX_DASHBOARD__DEFAULT_PASSWORD='${emqx_dashboard_password}' \
+  -v emqx-data:/opt/emqx/data \
+  emqx/emqx:latest
+
+umask 077
+openssl rand -hex 16 > /root/aetherops-db-password
+
+docker run -d --name aetherops-db --restart unless-stopped --network aetherops-net \
+  -p 127.0.0.1:5432:5432 \
+  -e POSTGRES_USER=aetherops_user \
+  -e POSTGRES_PASSWORD="$(cat /root/aetherops-db-password)" \
+  -e POSTGRES_DB=aetherops \
+  -v pgdata:/var/lib/postgresql/data \
+  postgres:17-alpine
+
+docker run -d --name aetherops-redis --restart unless-stopped --network aetherops-net \
+  redis:7-alpine
