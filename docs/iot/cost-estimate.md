@@ -1,22 +1,21 @@
 # Cost estimate: 1,000 devices and 300 customers
 
 Calculator: Google Cloud Pricing Calculator, region europe-central2 (Warsaw).
-Estimate link: https://cloud.google.com/products/calculator/estimate-preview/CiRhMzRmOGViYS00OWNkLTRjZmEtODZlOC04MjNlNGNjYWZiMDUQAQ%3D%3D
+Estimate link: https://cloud.google.com/products/calculator/estimate-preview/CiQ3NDU0YTU5Yy03NGRlLTRhY2EtOGJlNS1kMDYxMDkzZThhN2IQAQ%3D%3D
 
-**Total: $346.32 per month (about $4,156 per year)**, list prices in USD as of December 2026, no committed use discounts, no free tier.
+**Total: $366.98 per month (about $4,404 per year)**, list prices in USD as of December 14, 2026, no committed use discounts.
 
 | Component | Service | Monthly cost |
 |---|---|---|
 | MQTT broker | Compute Engine, e2-standard-2, 730 h, 20 GB disk | $61.79 |
-| Backend | Cloud Run, instance-based billing, 2 instances always on, 1 vCPU / 1 GiB each | $105.12 |
+| Backend | Cloud Run, instance-based billing, 2 instances always on (minimum instances = 2), 1 vCPU / 1 GiB each, 8 GiB internet egress | $126.98 |
 | Database | Cloud SQL for PostgreSQL, db-standard-2 (2 vCPU, 7.5 GB), 100 GB SSD | $138.81 |
 | Cache | Memorystore for Redis, Basic tier, 1 GB | $38.69 |
 | Telemetry archive | Cloud Storage, Standard, 31 GB | $0.71 |
 | Secrets | Secret Manager, 5 secrets (first 6 versions are free) | $0.00 |
-| Network | Internet egress, 10 GB | $1.20 |
-| **Total** | | **$346.32** |
+| **Total** | | **$366.98** |
 
-Per customer: $346.32 / 300 customers ≈ **$1.15 per customer per month**, or about **$0.35 per device per month** for 1,000 devices.
+Per customer: $366.98 / 300 customers ≈ **$1.22 per customer per month**, or about **$0.37 per device per month** for 1,000 devices.
 
 ## Assumptions
 
@@ -40,15 +39,14 @@ Per customer: $346.32 / 300 customers ≈ **$1.15 per customer per month**, or a
 | Cache | Memorystore for Redis | Basic tier, 1 GB |
 | Telemetry archive | Cloud Storage | Standard class, 31 GB stored in month 1 (grows about 31 GB per month), about 45,000 write operations per month (one batch per minute per backend instance) |
 | Secrets | Secret Manager | 5 secrets |
-| Network | Internet egress | about 10 GB per month (API responses and device commands; telemetry stays inside Google Cloud) |
+| Network | Internet egress | 8 GiB per month, entered in the Cloud Run entry (API responses and device commands; telemetry stays inside Google Cloud) |
 
 ## How the numbers were derived
 
 - Messages per month: 100 msg/s × 86,400 s × 30 days ≈ 259 million.
 - Archive growth: 259 million × 120 bytes ≈ 31 GB per month.
 - PostgreSQL: 30 days of readings is about 259 million rows. With indexes that is about 40 to 60 GB, so 100 GB of SSD leaves headroom.
-- Backend: 2 instances × 730 h × 3,600 s = 5,256,000 vCPU-seconds × $0.000018 = $94.61, plus 5,256,000 GiB-seconds × $0.000002 = $10.51, so $105.12.
-- Network: 10 GB × $0.12 per GB = $1.20.
+- Backend: 2 instances × 730 h = 1,460 instance-hours of 1 vCPU and 1 GiB. The calculator prices this with Warsaw's Tier 2 Cloud Run rates, which come to $126.14, plus $0.84 for 8 GiB of egress.
 - Two backend instances share the telemetry load through an EMQX shared subscription (`$share/aetherops/factory/+/telemetry`), so each message is processed once.
 
 ## Scaling notes
